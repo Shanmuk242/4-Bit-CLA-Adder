@@ -1,0 +1,37 @@
+* NGSPICE file created from aoi21.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt aoi21 VDD VSS A B C Y
+M1000 Y C a_5_46# VDD pfet w=2.16u l=0.18u
++  ad=1.944p pd=6.12u as=1.3608p ps=3.42u
+M1001 a_5_46# B VDD VDD pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1002 Y C VSS VSS nfet w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.648p ps=2.34u
+M1003 VSS B a_17_14# VSS nfet w=1.08u l=0.18u
++  ad=0.648p pd=2.34u as=0.6804p ps=2.34u
+M1004 VDD A a_5_46# VDD pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.944p ps=6.12u
+M1005 a_17_14# A Y VSS nfet w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.972p ps=3.96u
+C0 A Y 0.001601f
+C1 VSS B 0.049525f
+C2 VDD C 0.027619f
+C3 a_17_14# Y 0.010909f
+C4 a_5_46# B 0.001612f
+C5 a_5_46# VDD 0.011506f
+C6 B Y 0.001198f
+C7 VSS C 0.05344f
+C8 VDD Y 0.013844f
+C9 VDD A 0.028334f
+C10 a_5_46# C 7.31e-19
+C11 C Y 0.076106f
+C12 VSS Y 0.038599f
+C13 a_5_46# Y 2.09e-19
+C14 VDD B 0.028329f
+C15 VSS A 0.048841f
+C16 a_17_14# VSS 5.66e-21
+C17 a_5_46# A 0.001929f
+.ends
+

@@ -1,0 +1,23 @@
+* Part-II Baseline Power (10 cycles at T=1000 ps)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "baseline_cla8_pl_subckt.cir"
+VDD VDD 0 DC 1.8
+VSS VSS 0 DC 0
+VCC VCC 0 DC 1.8
+XBASE VCC VCC VCC VCC VCC VCC VCC VCC VSS VSS VSS VSS VSS VSS VSS VSS C0
++     S0 S1 S2 S3 S4 S5 S6 S7 C8 VDD VSS BASELINE_CLA8
+VC0 C0 0 PULSE(0 1.8 0.5000n 25p 25p 0.9750n 2.0000n)
+.TRAN 5p 12.0000n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part2-Q4b-Baseline8-Power"
+  run
+  meas tran iavg AVG i(VDD) FROM=1.0000n TO=11.0000n
+  set curplottitle="Shanmuk-2025102056-Part2-Q4b-Baseline8-Power"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part2-Q4b-Base8-Power.svg -i(VDD) xlabel time ylabel current xlimit 1n 11n
+.ENDC
+.END

@@ -1,0 +1,31 @@
+* Part-I Block Characterization: D Flip-Flop (Functionality & t_clk_q)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "cells.cir"
+
+VDD VDD 0 DC 1.8
+VSS VSS 0 DC 0
+
+XDFF_NOM D_NOM CLK_NOM Q_NOM VDD VSS DFF
+XLD_NOM  Q_NOM Q_NOM_B VDD VSS INV_X1
+
+* CLK rises at 1ns (captures D=0), 6ns (captures D=1), 11ns (captures D=0)
+VCLK_NOM CLK_NOM 0 PULSE(0 1.8 1n 50p 50p 2.45n 5n)
+VD_NOM   D_NOM   0 PWL(0 0 3.0n 0 3.05n 1.8 8.0n 1.8 8.05n 0 15n 0)
+
+.TRAN 5p 15n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part1-Q3-DFF"
+  run
+  meas tran tclkq_lh TRIG v(CLK_NOM) VAL=0.9 RISE=2 TARG v(Q_NOM) VAL=0.9 RISE=1
+  meas tran tclkq_hl TRIG v(CLK_NOM) VAL=0.9 RISE=3 TARG v(Q_NOM) VAL=0.9 FALL=2
+  set curplottitle="Shanmuk-2025102056-Part1-Q3-DFF-Functional"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Q3-Q4-DFF.svg v(CLK_NOM)+4 v(D_NOM)+2 v(Q_NOM) xlabel time ylabel voltage xlimit 0 15n
+  set curplottitle="Shanmuk-2025102056-Part1-Q4-DFF-Timing-Zoom"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Q4-DFF-Timing.svg v(CLK_NOM) v(D_NOM) v(Q_NOM) xlabel time ylabel voltage xlimit 5.8n 6.4n
+.ENDC
+.END

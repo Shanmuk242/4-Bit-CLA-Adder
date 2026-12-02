@@ -1,0 +1,50 @@
+timestamp 1796208091
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use dff_core xcore 1 0 24 0 1 0
+use inv_x1 xout 1 0 168 0 1 0
+port "VSS" 1 0 0 248 6 m1
+port "Q" 5 190 114 195 119 m2
+port "CLK" 4 54 94 59 99 m2
+port "D" 3 38 104 43 109 m2
+port "VDD" 2 0 78 248 84 m1
+node "VSS" 3 979.075 0 0 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1488 508 0 0 0 0 0 0 0 0 0 0
+node "Q" 2 296.625 190 114 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 425 180 0 0 0 0 0 0
+node "m1_158_34#" 5 795.637 158 34 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 195 108 950 400 0 0 0 0 0 0
+node "CLK" 2 298.694 54 94 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 325 140 0 0 0 0 0 0
+node "D" 2 308.579 38 104 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 375 160 0 0 0 0 0 0
+node "VDD" 3 979.075 0 78 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1488 508 0 0 0 0 0 0 0 0 0 0
+cap "VDD" "D" 4.22523
+cap "VDD" "CLK" 4.22523
+cap "VDD" "m1_158_34#" 8.31014
+cap "VDD" "Q" 4.08491
+cap "m1_158_34#" "Q" 356.43
+cap "xcore/VDD" "xcore/D" 8.64493
+cap "xcore/VSS" "xcore/D" -0.157036
+cap "xcore/VDD" "xcore/CLK" 4.07021
+cap "xcore/VSS" "xcore/CLK" -0.0604421
+cap "xcore/D" "xcore/a_17_50#" 4.24941
+cap "xcore/CLK" "xcore/a_17_50#" 2.14941
+cap "xcore/CLK" "xcore/a_17_14#" 5.06784
+cap "xout/A" "xout/Y" -63.9016
+cap "xcore/VDD" "xout/A" 8.64105
+cap "xcore/VDD" "xcore/QB" 4.3163
+cap "xcore/VSS" "xout/A" -0.0765384
+cap "xcore/VSS" "xcore/QB" -0.177208
+cap "xcore/a_53_14#" "xcore/QB" 0.804237
+cap "xcore/VDD" "xout/Y" 5.05072
+cap "xcore/VSS" "xout/Y" -0.209421
+cap "xout/VSS" "xout/VSS" 7.77492
+cap "xout/VDD" "xout/VDD" 7.77492
+merge "xout/A" "xcore/QB" -134.752 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 0 0 -230 -102 0 0 0 0 0 0
+merge "xcore/QB" "m1_158_34#"
+merge "xout/VSS" "xcore/VSS" -731.614 0 0 0 0 0 0 0 0 -336 -100 0 0 0 0 -1056 -382 0 0 0 0 0 0 0 0 0 0
+merge "xcore/VSS" "VSS"
+merge "xout/VDD" "xcore/VDD" -1133.37 0 0 0 0 -400 -116 0 0 0 0 0 0 0 0 -1056 -382 0 0 0 0 0 0 0 0 0 0
+merge "xcore/VDD" "VDD"
+merge "xout/Y" "Q" -169.704 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -115 -51 0 0 0 0 0 0
+merge "xcore/CLK" "CLK" -135.112 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -15 -11 -15 -11 0 0 0 0 0 0
+merge "xcore/D" "D" -170.024 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -65 -31 0 0 0 0 0 0

@@ -1,0 +1,53 @@
+* NGSPICE file created from and2.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt nand2 VDD VSS A B Y
+M1000 VDD B Y VDD pfet w=1.44u l=0.18u
++  ad=1.296p pd=4.68u as=0.9072p ps=2.7u
+M1001 Y B a_17_14# VSS nfet w=1.08u l=0.18u
++  ad=0.972p pd=3.96u as=0.6804p ps=2.34u
+M1002 Y A VDD VDD pfet w=1.44u l=0.18u
++  ad=0.9072p pd=2.7u as=1.296p ps=4.68u
+M1003 a_17_14# A VSS VSS nfet w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.972p ps=3.96u
+C0 a_17_14# Y 3.46e-19
+C1 a_17_14# VSS 5.66e-21
+C2 A Y 0.075009f
+C3 VSS A 0.049445f
+C4 VDD B 0.044295f
+C5 B Y 0.151135f
+C6 VDD Y 0.021483f
+C7 VSS B 0.048821f
+C8 VSS Y 0.030798f
+C9 VDD A 0.044295f
+.ends
+
+.subckt inv_x1 VDD VSS A Y
+M1000 Y A VDD VDD pfet w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.62p ps=5.4u
+M1001 Y A VSS VSS nfet w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.81p ps=3.6u
+C0 VDD Y 0.016689f
+C1 VSS A 0.05344f
+C2 VSS Y 0.01989f
+C3 A Y 0.075734f
+C4 VDD A 0.036305f
+.ends
+
+.subckt and2 VSS VDD A B Y
+Xx1 VDD VSS A B x2/A nand2
+Xx2 VDD VSS x2/A Y inv_x1
+C0 B x2/A 0.257885f
+C1 VSS B -1.37e-19
+C2 VDD x2/A 0.021977f
+C3 VDD Y 0.009136f
+C4 VSS x2/A -1.69e-19
+C5 VDD A 0.013157f
+C6 x2/A Y 0.292528f
+C7 VSS Y -2.09e-19
+C8 A x2/A 0.228085f
+C9 VSS A -7.65e-20
+C10 VDD B 0.014879f
+.ends
+

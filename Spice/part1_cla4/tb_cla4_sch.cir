@@ -1,0 +1,58 @@
+* Part-I Full Circuit (Schematic): Synchronous 4-bit CLA Adder (Fig. 1(i))
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "cells.cir"
+
+VDD VDD 0 DC 1.8
+VSS VSS 0 DC 0
+
+* Instantiate CLA4_TOP
+XTOP A0 A1 A2 A3 B0 B1 B2 B3 C0 CLK S0 S1 S2 S3 C4 VDD VSS CLA4_TOP
+
+* Clock: Period T = 2ns (500 MHz) for clean functional verification
+* Rising edges at: 1ns, 3ns, 5ns, 7ns, 9ns, 11ns
+VCLK CLK 0 PULSE(0 1.8 1n 50p 50p 0.95n 2n)
+
+* Test vectors (available before rising edge of CLK):
+*   Before t=1ns: A=0000, B=0000, C0=0 -> Expected after 1ns: S=0000, C4=0
+*   Before t=3ns: A=0101, B=0011, C0=0 -> Expected after 3ns? Wait:
+*     Input DFFs latch at t=3ns -> CLA computes during [3ns, 5ns] -> Output DFFs latch at t=5ns!
+*   Let's apply:
+*     [0, 2ns]:   A=0000, B=0000, C0=0 -> Latched at 1ns, Output at 3ns: 00000
+*     [2, 4ns]:   A=0101 (5), B=0011 (3), C0=0 -> Latched at 3ns, Output at 5ns: 01000 (8)
+*     [4, 6ns]:   A=1111 (15), B=0000 (0), C0=0 -> Latched at 5ns, Output at 7ns: 01111 (15)
+*     [6, 8ns]:   A=1111 (15), B=0000 (0), C0=1 -> Latched at 7ns, Output at 9ns: 10000 (16)
+*     [8, 10ns]:  A=1010 (10), B=0111 (7), C0=1 -> Latched at 9ns, Output at 11ns: 10010 (18)
+*     [10, 12ns]: A=1111 (15), B=1111 (15), C0=1 -> Latched at 11ns, Output at 13ns: 11111 (31)
+
+VA0 A0 0 PWL(0 0 2.0n 0 2.05n 1.8 8.0n 1.8 8.05n 0 10.0n 0 10.05n 1.8)
+VA1 A1 0 PWL(0 0 4.0n 0 4.05n 1.8)
+VA2 A2 0 PWL(0 0 2.0n 0 2.05n 1.8 8.0n 1.8 8.05n 0 10.0n 0 10.05n 1.8)
+VA3 A3 0 PWL(0 0 4.0n 0 4.05n 1.8)
+
+VB0 B0 0 PWL(0 0 2.0n 0 2.05n 1.8 4.0n 1.8 4.05n 0 8.0n 0 8.05n 1.8)
+VB1 B1 0 PWL(0 0 2.0n 0 2.05n 1.8 4.0n 1.8 4.05n 0 8.0n 0 8.05n 1.8)
+VB2 B2 0 PWL(0 0 8.0n 0 8.05n 1.8)
+VB3 B3 0 PWL(0 0 10.0n 0 10.05n 1.8)
+
+VC0 C0 0 PWL(0 0 6.0n 0 6.05n 1.8)
+
+.TRAN 5p 14n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part1-Q6-CLA4-Schematic"
+  run
+  * Check internal combinational outputs (S0_I..S3_I, C4_I) during worst-case C0:0->1 at t=7ns (when C0_R rises!)
+  meas tran tpd_c0_s0_sch TRIG v(XTOP.C0_R) VAL=0.9 RISE=1 TARG v(XTOP.S0_I) VAL=0.9 FALL=1 TD=6.8n
+  meas tran tpd_c0_s1_sch TRIG v(XTOP.C0_R) VAL=0.9 RISE=1 TARG v(XTOP.S1_I) VAL=0.9 FALL=1 TD=6.8n
+  meas tran tpd_c0_s2_sch TRIG v(XTOP.C0_R) VAL=0.9 RISE=1 TARG v(XTOP.S2_I) VAL=0.9 FALL=1 TD=6.8n
+  meas tran tpd_c0_s3_sch TRIG v(XTOP.C0_R) VAL=0.9 RISE=1 TARG v(XTOP.S3_I) VAL=0.9 FALL=1 TD=6.8n
+  meas tran tpd_c0_c4_sch TRIG v(XTOP.C0_R) VAL=0.9 RISE=1 TARG v(XTOP.C4_I) VAL=0.9 RISE=1 TD=6.8n
+  meas tran iavg_sch AVG i(VDD) FROM=2n TO=12n
+  set curplottitle="Shanmuk-2025102056-Part1-Q6-CLA4-Schematic"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Q6-CLA4-Schematic.svg v(CLK)+12 v(C0)+10 v(S0)+8 v(S1)+6 v(S2)+4 v(S3)+2 v(C4) xlabel time ylabel voltage xlimit 0 14n
+.ENDC
+.END

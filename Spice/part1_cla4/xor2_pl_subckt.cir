@@ -1,0 +1,104 @@
+* Real Magic 8.3.508 Post-Layout Extracted Subcircuit: xor2
+* NGSPICE file created from xor2.ext - technology: scmos
+
+
+.subckt aoi22_xnor VDD VSS A BB AB B YN a_5_46#
+M1000 YN AB a_5_46# VDD CMOSP w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1001 a_5_46# BB VDD VDD CMOSP w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1002 a_49_14# AB VSS VSS CMOSN w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.6804p ps=2.34u
+M1003 VSS BB a_17_14# VSS CMOSN w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.6804p ps=2.34u
+M1004 a_5_46# B YN VDD CMOSP w=2.16u l=0.18u
++  ad=1.944p pd=6.12u as=1.3608p ps=3.42u
+M1005 VDD A a_5_46# VDD CMOSP w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.944p ps=6.12u
+M1006 YN B a_49_14# VSS CMOSN w=1.08u l=0.18u
++  ad=0.972p pd=3.96u as=0.6804p ps=2.34u
+M1007 a_17_14# A YN VSS CMOSN w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.972p ps=3.96u
+C0 B YN 0.076985f
+C1 A YN 0.001601f
+C2 VDD B 0.027619f
+C3 VSS AB 0.049445f
+C4 a_49_14# YN 0.020398f
+C5 a_5_46# B 0.001612f
+C6 VDD A 0.028334f
+C7 a_17_14# VSS 5.66e-21
+C8 a_5_46# A 0.001929f
+C9 BB YN 0.001198f
+C10 VDD YN 0.013023f
+C11 VSS B 0.048841f
+C12 a_5_46# YN 0.018101f
+C13 VSS A 0.048841f
+C14 VDD BB 0.028329f
+C15 a_5_46# BB 0.001612f
+C16 a_49_14# VSS 5.66e-21
+C17 a_5_46# VDD 0.011824f
+C18 AB YN 0.075776f
+C19 VSS YN 0.035171f
+C20 VSS BB 0.049525f
+C21 a_17_14# YN 0.010909f
+C22 VDD AB 0.027619f
+C23 a_5_46# AB 0.001929f
+.ends
+
+.subckt inv_x1 VDD VSS A Y
+M1000 Y A VDD VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.62p ps=5.4u
+M1001 Y A VSS VSS CMOSN w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.81p ps=3.6u
+C0 VSS Y 0.01989f
+C1 A Y 0.075734f
+C2 VDD A 0.036305f
+C3 VDD Y 0.016689f
+C4 VSS A 0.05344f
+.ends
+
+.subckt inv_min VDD VSS A Y
+M1000 Y A VDD VDD CMOSP w=1.08u l=0.18u
++  ad=0.972p pd=3.96u as=0.972p ps=3.96u
+M1001 Y A VSS VSS CMOSN w=0.54u l=0.18u
++  ad=0.486p pd=2.88u as=0.486p ps=2.88u
+C0 VSS Y 0.025035f
+C1 A Y 0.077182f
+C2 VDD A 0.052285f
+C3 VDD Y 0.026978f
+C4 VSS A 0.061258f
+.ends
+
+.SUBCKT XOR2 A B Y VDD VSS
+Xxcore VDD VSS A xib/Y xia/Y B xout/A xcore/a_5_46# aoi22_xnor
+Xxout VDD VSS xout/A Y inv_x1
+Xxia VDD VSS A xia/Y inv_min
+Xxib VDD VSS B xib/Y inv_min
+C0 xia/Y xib/Y 0.01962f
+C1 VSS B -2.34e-19
+C2 VDD xib/Y 0.021612f
+C3 VSS xia/Y -2.86e-19
+C4 xout/A B 0.300071f
+C5 xout/A xia/Y 0.260389f
+C6 xout/A VDD 0.020934f
+C7 xcore/a_5_46# B 0.014318f
+C8 xcore/a_5_46# xia/Y 0.012422f
+C9 A B 0.009725f
+C10 VSS xib/Y -3.66e-19
+C11 A xia/Y 0.364334f
+C12 VDD A 0.02873f
+C13 Y VDD 0.009136f
+C14 xout/A VSS -1.57e-19
+C15 xcore/a_5_46# xib/Y 0.014741f
+C16 xcore/a_5_46# xout/A 0.009556f
+C17 A xib/Y 0.009725f
+C18 xia/Y B 0.153544f
+C19 VDD B 0.022917f
+C20 VSS A -2.34e-19
+C21 VDD xia/Y 0.019037f
+C22 Y VSS -2.09e-19
+C23 xout/A Y 0.356128f
+C24 xcore/a_5_46# A 0.012845f
+C25 B xib/Y 0.404167f
+.ends
+

@@ -1,0 +1,61 @@
+timestamp 1796208091
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use nand2 xnand 1 0 56 0 1 0
+use inv_min xinv_m 1 0 24 0 1 0
+use inv_x1 xinv_o 1 0 104 0 1 0
+port "VSS" 1 0 0 184 6 m1
+port "CIN1" 5 126 94 131 99 m2
+port "COUT0" 3 70 104 75 109 m2
+port "SIMD_MODE" 4 38 134 43 139 m2
+port "VDD" 2 0 78 184 84 m1
+node "VSS" 2 729.514 0 0 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1104 380 0 0 0 0 0 0 0 0 0 0
+node "CIN1" 2 281.456 126 94 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 325 140 0 0 0 0 0 0
+node "m1_78_34#" 5 875.947 78 34 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 275 140 850 360 0 0 0 0 0 0
+node "COUT0" 2 289.041 70 104 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 375 160 0 0 0 0 0 0
+node "m1_46_34#" 5 905.705 46 34 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 275 140 950 400 0 0 0 0 0 0
+node "SIMD_MODE" 2 314.092 38 134 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 525 220 0 0 0 0 0 0
+node "VDD" 2 729.514 0 78 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1104 380 0 0 0 0 0 0 0 0 0 0
+cap "VDD" "SIMD_MODE" 4.08491
+cap "VDD" "m1_46_34#" 8.16982
+cap "SIMD_MODE" "m1_46_34#" 388.23
+cap "VDD" "COUT0" 4.08491
+cap "VDD" "m1_78_34#" 8.02951
+cap "VDD" "CIN1" 4.08491
+cap "m1_46_34#" "m1_78_34#" 393.299
+cap "COUT0" "m1_78_34#" 324.63
+cap "m1_78_34#" "CIN1" 292.83
+cap "xnand/A" "xnand/Y" -64.7453
+cap "xnand/B" "xnand/Y" -66.7451
+cap "xnand/VDD" "xinv_m/A" 9.50366
+cap "xnand/VSS" "xinv_m/A" -0.0765384
+cap "xnand/VDD" "xnand/A" 9.07235
+cap "xnand/VSS" "xnand/A" -0.0765384
+cap "xnand/VDD" "xnand/B" 10.7945
+cap "xnand/VDD" "xinv_m/Y" 5.62373
+cap "xnand/VSS" "xnand/B" -0.136912
+cap "xnand/VSS" "xinv_m/Y" -0.209421
+cap "xnand/VDD" "xnand/Y" 5.30647
+cap "xnand/VSS" "xnand/Y" -0.092683
+cap "xinv_m/A" "xinv_m/Y" -65.589
+cap "xinv_o/A" "xinv_o/Y" -63.9016
+cap "xnand/VDD" "xinv_o/A" 8.64105
+cap "xnand/VDD" "xinv_o/Y" 5.05072
+cap "xnand/VSS" "xinv_o/A" -0.0765384
+cap "xnand/VSS" "xinv_o/Y" -0.209421
+merge "xinv_o/VSS" "xinv_m/VSS" -487.774 0 0 0 0 0 0 0 0 -672 -242 0 0 0 0 -672 -260 0 0 0 0 0 0 0 0 0 0
+merge "xinv_m/VSS" "xnand/VSS"
+merge "xnand/VSS" "VSS"
+merge "xnand/A" "COUT0" -162.12 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -65 -31 0 0 0 0 0 0
+merge "xinv_o/VDD" "xinv_m/VDD" -1291.29 0 0 0 0 -800 -282 0 0 0 0 0 0 0 0 -672 -260 0 0 0 0 0 0 0 0 0 0
+merge "xinv_m/VDD" "xnand/VDD"
+merge "xnand/VDD" "VDD"
+merge "xinv_m/A" "SIMD_MODE" -187.171 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -215 -91 0 0 0 0 0 0
+merge "xinv_o/A" "xnand/Y" -331.943 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -110 -49 -130 -62 0 0 0 0 0 0
+merge "xnand/Y" "m1_78_34#"
+merge "xinv_o/Y" "CIN1" -107.069 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -15 -11 -15 -11 0 0 0 0 0 0
+merge "xinv_m/Y" "xnand/B" -654.085 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -225 -100 -330 -142 0 0 0 0 0 0
+merge "xnand/B" "m1_46_34#"

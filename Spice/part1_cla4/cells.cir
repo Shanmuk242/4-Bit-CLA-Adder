@@ -1,0 +1,203 @@
+* Part-I: Static CMOS Standard Cells and 4-bit CLA Subcircuits
+* Technology: 180nm TSMC (lambda = 0.09um, L = 2*lambda = 0.18um, VDD = 1.8V)
+* All transistor sizes in meters (u = 1e-6)
+
+*-----------------------------------------------------------------------
+* Basic Gates
+*-----------------------------------------------------------------------
+.SUBCKT INV_MIN A Y VDD VSS
+MP Y A VDD VDD CMOSP W=1.08u L=0.18u
+MN Y A VSS VSS CMOSN W=0.54u L=0.18u
+.ENDS INV_MIN
+
+* Required Load / Standard Output Inverter: Wp/Wn = 20*lambda / 10*lambda
+.SUBCKT INV_X1 A Y VDD VSS
+MP Y A VDD VDD CMOSP W=1.80u L=0.18u
+MN Y A VSS VSS CMOSN W=0.90u L=0.18u
+.ENDS INV_X1
+
+.SUBCKT NAND2 A B Y VDD VSS
+MP1 Y A VDD VDD CMOSP W=1.44u L=0.18u
+MP2 Y B VDD VDD CMOSP W=1.44u L=0.18u
+MN1 Y A N1 VSS CMOSN W=1.08u L=0.18u
+MN2 N1 B VSS VSS CMOSN W=1.08u L=0.18u
+.ENDS NAND2
+
+.SUBCKT NOR2 A B Y VDD VSS
+MP1 N1 A VDD VDD CMOSP W=2.16u L=0.18u
+MP2 Y B N1 VDD CMOSP W=2.16u L=0.18u
+MN1 Y A VSS VSS CMOSN W=0.72u L=0.18u
+MN2 Y B VSS VSS CMOSN W=0.72u L=0.18u
+.ENDS NOR2
+
+.SUBCKT AND2 A B Y VDD VSS
+X1 A B YB VDD VSS NAND2
+X2 YB Y VDD VSS INV_X1
+.ENDS AND2
+
+* Pure Static Complementary CMOS XOR2: AOI22(A, ~B, ~A, B) + INV_X1
+.SUBCKT XOR2 A B Y VDD VSS
+XIA A AB VDD VSS INV_MIN
+XIB B BB VDD VSS INV_MIN
+* YN = !( (A & BB) | (AB & B) ) = XNOR(A, B)
+MP1 N1 A  VDD VDD CMOSP W=2.16u L=0.18u
+MP2 N1 BB VDD VDD CMOSP W=2.16u L=0.18u
+MP3 YN AB N1  VDD CMOSP W=2.16u L=0.18u
+MP4 YN B  N1  VDD CMOSP W=2.16u L=0.18u
+MN1 YN A  NA  VSS CMOSN W=1.08u L=0.18u
+MN2 NA BB VSS VSS CMOSN W=1.08u L=0.18u
+MN3 YN AB NB  VSS CMOSN W=1.08u L=0.18u
+MN4 NB B  VSS VSS CMOSN W=1.08u L=0.18u
+XOUT YN Y VDD VSS INV_X1
+.ENDS XOR2
+
+*-----------------------------------------------------------------------
+* Positive-Edge-Triggered True Single-Phase Clock (TSPC) D Flip-Flop
+*-----------------------------------------------------------------------
+.SUBCKT DFF D CLK Q VDD VSS
+* Stage 1: evaluates X1 = !D when CLK=0; blocks 0->1 when CLK=1
+MP1 N1 D   VDD VDD CMOSP W=1.80u L=0.18u
+MP2 X1 CLK N1  VDD CMOSP W=1.80u L=0.18u
+MN1 X1 D   VSS VSS CMOSN W=0.90u L=0.18u
+
+* Stage 2: precharges X2=1 when CLK=0; evaluates X2 = !X1 when CLK=1
+MP3 X2 CLK VDD VDD CMOSP W=1.80u L=0.18u
+MN2 X2 X1  N2  VSS CMOSN W=1.26u L=0.18u
+MN3 N2 CLK VSS VSS CMOSN W=1.26u L=0.18u
+
+* Stage 3: holds QB when CLK=0; evaluates QB = !X2 when CLK=1
+MP4 QB X2  VDD VDD CMOSP W=1.80u L=0.18u
+MN4 QB CLK N3  VSS CMOSN W=1.26u L=0.18u
+MN5 N3 X2  VSS VSS CMOSN W=1.26u L=0.18u
+
+* Output inverter: Q = !QB = D
+XOUT QB Q VDD VSS INV_X1
+.ENDS DFF
+
+*-----------------------------------------------------------------------
+* Propagate & Generate (P/G) Cell (Dual-Polarity + OR-Propagate):
+*   P  = A xor B        (Sum propagate)
+*   PN = !(A | B)       (Active-low OR-propagate for carry tree, 1 stage)
+*   GN = !(A & B)       (Active-low generate for carry tree, 1 stage)
+*-----------------------------------------------------------------------
+.SUBCKT PG_CELL A B P PN GN VDD VSS
+XXOR A B P  VDD VSS XOR2
+XNOR A B PN VDD VSS NOR2
+XNAND A B GN VDD VSS NAND2
+.ENDS PG_CELL
+
+*-----------------------------------------------------------------------
+* 4-bit Carry Look-Ahead (CLA) Generator
+* Alternating Dual-Polarity Static CMOS AOI21 / OAI21 Tree (max stack <= 2)
+* Eliminates intermediate INV_X1 buffers along the carry critical path
+*-----------------------------------------------------------------------
+.SUBCKT AOI21 A B C Y VDD VSS
+* Y = !( (A & B) | C )
+MP1 N1 A VDD VDD CMOSP W=2.16u L=0.18u
+MP2 N1 B VDD VDD CMOSP W=2.16u L=0.18u
+MP3 Y  C N1  VDD CMOSP W=2.16u L=0.18u
+MN1 Y  A N2  VSS CMOSN W=1.08u L=0.18u
+MN2 N2 B VSS VSS CMOSN W=1.08u L=0.18u
+MN3 Y  C VSS VSS CMOSN W=0.90u L=0.18u
+.ENDS AOI21
+
+.SUBCKT OAI21 A B C Y VDD VSS
+* Y = !( (A | B) & C ) = (!A & !B) | !C
+MP1 N1 A VDD VDD CMOSP W=2.16u L=0.18u
+MP2 Y  B N1  VDD CMOSP W=2.16u L=0.18u
+MP3 Y  C VDD VDD CMOSP W=2.16u L=0.18u
+MN1 N2 A VSS VSS CMOSN W=1.08u L=0.18u
+MN2 N2 B VSS VSS CMOSN W=1.08u L=0.18u
+MN3 Y  C N2  VSS CMOSN W=1.08u L=0.18u
+.ENDS OAI21
+
+.SUBCKT CLA_GEN PN0 PN1 PN2 PN3 GN0 GN1 GN2 GN3 C0 C1 C2 C3 C4 VDD VSS
+* Input inversions (in parallel with Stage 2, off carry critical path)
+XINV_C0 C0  C0B VDD VSS INV_X1
+XINV_P2 PN2 P2  VDD VSS INV_X1
+XINV_G2 GN2 G2  VDD VSS INV_X1
+
+* Stage 2 (Active-High from Active-Low PN, GN):
+* C1  = !((PN0 | C0B) & GN0) = p0*C0 + g0
+* G10 = !((PN1 | GN0) & GN1) = p1*g0 + g1
+* P10 = !(PN1 | PN0)         = p1*p0
+* G32 = !((PN3 | GN2) & GN3) = p3*g2 + g3
+* P32 = !(PN3 | PN2)         = p3*p2
+XOAI_C1  PN0 C0B GN0 C1  VDD VSS OAI21
+XOAI_G10 PN1 GN0 GN1 G10 VDD VSS OAI21
+XNOR_P10 PN1 PN0 P10 VDD VSS NOR2
+XOAI_G32 PN3 GN2 GN3 G32 VDD VSS OAI21
+XNOR_P32 PN3 PN2 P32 VDD VSS NOR2
+
+* Stage 3 (Active-Low from Active-High P10, G10, P32, G32, P2, G2, C0):
+* C2B   = !((P10 & C0) | G10)  -> C2 = !C2B
+* G210B = !((P2 & G10) | G2)
+* P210B = !(P2 & P10)
+* G30B  = !((P32 & G10) | G32)
+* P30B  = !(P32 & P10)
+XAOI_C2    P10 C0  G10 C2B   VDD VSS AOI21
+XINV_C2    C2B C2  VDD VSS INV_X1
+XAOI_G210  P2  G10 G2  G210B VDD VSS AOI21
+XNAND_P210 P2  P10 P210B VDD VSS NAND2
+XAOI_G30   P32 G10 G32 G30B  VDD VSS AOI21
+XNAND_P30  P32 P10 P30B  VDD VSS NAND2
+
+* Stage 4 (Active-High Final Carries C3, C4 from Active-Low Stage 3 + C0B):
+* C3 = !((P210B | C0B) & G210B) = P210*C0 + G210
+* C4 = !((P30B  | C0B) & G30B)  = P30*C0  + G30
+XOAI_C3 P210B C0B G210B C3 VDD VSS OAI21
+XOAI_C4 P30B  C0B G30B  C4 VDD VSS OAI21
+.ENDS CLA_GEN
+
+*-----------------------------------------------------------------------
+* 4-bit CLA Core (Combinational): A[3:0], B[3:0], C0 -> S[3:0], C4
+*-----------------------------------------------------------------------
+.SUBCKT CLA4_CORE A0 A1 A2 A3 B0 B1 B2 B3 C0 S0 S1 S2 S3 C4 VDD VSS
+XPG0 A0 B0 P0 PN0 GN0 VDD VSS PG_CELL
+XPG1 A1 B1 P1 PN1 GN1 VDD VSS PG_CELL
+XPG2 A2 B2 P2 PN2 GN2 VDD VSS PG_CELL
+XPG3 A3 B3 P3 PN3 GN3 VDD VSS PG_CELL
+
+XCLA PN0 PN1 PN2 PN3 GN0 GN1 GN2 GN3 C0 C1 C2 C3 C4 VDD VSS CLA_GEN
+
+XS0 P0 C0 S0 VDD VSS XOR2
+XS1 P1 C1 S1 VDD VSS XOR2
+XS2 P2 C2 S2 VDD VSS XOR2
+XS3 P3 C3 S3 VDD VSS XOR2
+.ENDS CLA4_CORE
+
+*-----------------------------------------------------------------------
+* Complete Part-I Synchronous 4-bit CLA Adder (Fig. 1(i))
+* Includes Input DFFs, CLA4_CORE, Output DFFs, and 20L/10L Load Inverters
+*-----------------------------------------------------------------------
+.SUBCKT CLA4_TOP A0 A1 A2 A3 B0 B1 B2 B3 C0 CLK S0 S1 S2 S3 C4 VDD VSS
+* Input Registers
+XDFFA0 A0 CLK A0_R VDD VSS DFF
+XDFFA1 A1 CLK A1_R VDD VSS DFF
+XDFFA2 A2 CLK A2_R VDD VSS DFF
+XDFFA3 A3 CLK A3_R VDD VSS DFF
+
+XDFFB0 B0 CLK B0_R VDD VSS DFF
+XDFFB1 B1 CLK B1_R VDD VSS DFF
+XDFFB2 B2 CLK B2_R VDD VSS DFF
+XDFFB3 B3 CLK B3_R VDD VSS DFF
+
+XDFFC0 C0 CLK C0_R VDD VSS DFF
+
+* Combinational 4-bit CLA Core
+XCORE A0_R A1_R A2_R A3_R B0_R B1_R B2_R B3_R C0_R S0_I S1_I S2_I S3_I C4_I VDD VSS CLA4_CORE
+
+* Output Registers
+XDFFS0 S0_I CLK S0 VDD VSS DFF
+XDFFS1 S1_I CLK S1 VDD VSS DFF
+XDFFS2 S2_I CLK S2 VDD VSS DFF
+XDFFS3 S3_I CLK S3 VDD VSS DFF
+XDFFC4 C4_I CLK C4 VDD VSS DFF
+
+* Specified 20lambda/10lambda Inverter Loads on Sum outputs (and C4)
+XLOAD0 S0 S0_L VDD VSS INV_X1
+XLOAD1 S1 S1_L VDD VSS INV_X1
+XLOAD2 S2 S2_L VDD VSS INV_X1
+XLOAD3 S3 S3_L VDD VSS INV_X1
+XLOAD4 C4 C4_L VDD VSS INV_X1
+.ENDS CLA4_TOP

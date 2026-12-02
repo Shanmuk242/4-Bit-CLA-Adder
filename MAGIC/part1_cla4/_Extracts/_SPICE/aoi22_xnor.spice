@@ -1,0 +1,47 @@
+* NGSPICE file created from aoi22_xnor.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt aoi22_xnor VDD VSS A BB AB B YN
+M1000 YN AB a_5_46# VDD pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1001 a_5_46# BB VDD VDD pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1002 a_49_14# AB VSS VSS nfet w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.6804p ps=2.34u
+M1003 VSS BB a_17_14# VSS nfet w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.6804p ps=2.34u
+M1004 a_5_46# B YN VDD pfet w=2.16u l=0.18u
++  ad=1.944p pd=6.12u as=1.3608p ps=3.42u
+M1005 VDD A a_5_46# VDD pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.944p ps=6.12u
+M1006 YN B a_49_14# VSS nfet w=1.08u l=0.18u
++  ad=0.972p pd=3.96u as=0.6804p ps=2.34u
+M1007 a_17_14# A YN VSS nfet w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.972p ps=3.96u
+C0 AB YN 0.075776f
+C1 VSS YN 0.035171f
+C2 VSS BB 0.049525f
+C3 VDD AB 0.027619f
+C4 a_17_14# YN 0.010909f
+C5 a_5_46# AB 0.001929f
+C6 B YN 0.076985f
+C7 A YN 0.001601f
+C8 VSS AB 0.049445f
+C9 VDD B 0.027619f
+C10 a_49_14# YN 0.020398f
+C11 a_5_46# B 0.001612f
+C12 VDD A 0.028334f
+C13 a_5_46# A 0.001929f
+C14 a_17_14# VSS 5.66e-21
+C15 BB YN 0.001198f
+C16 VSS B 0.048841f
+C17 VDD YN 0.013023f
+C18 a_5_46# YN 0.018101f
+C19 VSS A 0.048841f
+C20 VDD BB 0.028329f
+C21 a_49_14# VSS 5.66e-21
+C22 a_5_46# BB 0.001612f
+C23 a_5_46# VDD 0.011824f
+.ends
+

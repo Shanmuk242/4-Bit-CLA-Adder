@@ -1,0 +1,33 @@
+* Part-I Undervolting Verification (PL): VDD = 0.40 V (Sub-Threshold Minimum)
+* True worst-case critical path vector: A=1110<->1111, B=0000, C0=1 (A0 toggling)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "cla4_core_pl_subckt.cir"
+VDD VDD 0 DC 0.40
+VSS VSS 0 DC 0
+VCC VCC 0 DC 0.40
+XCORE A0 VCC VCC VCC VSS VSS VSS VSS VCC S0 S1 S2 S3 C4 VDD VSS CLA4_CORE
+MP0 S0B S0 VDD VDD CMOSP W=1.80u L=0.18u
+MN0 S0B S0 VSS VSS CMOSN W=0.90u L=0.18u
+MP1 S1B S1 VDD VDD CMOSP W=1.80u L=0.18u
+MN1 S1B S1 VSS VSS CMOSN W=0.90u L=0.18u
+MP2 S2B S2 VDD VDD CMOSP W=1.80u L=0.18u
+MN2 S2B S2 VSS VSS CMOSN W=0.90u L=0.18u
+MP3 S3B S3 VDD VDD CMOSP W=1.80u L=0.18u
+MN3 S3B S3 VSS VSS CMOSN W=0.90u L=0.18u
+MP4 C4B C4 VDD VDD CMOSP W=1.80u L=0.18u
+MN4 C4B C4 VSS VSS CMOSN W=0.90u L=0.18u
+VA0 A0 0 PULSE(0 0.40 2u 10n 10n 4.99u 10u)
+.TRAN 5n 12u
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  run
+  meas tran s3_tphl_040 TRIG v(A0) VAL=0.20 RISE=1 TARG v(S3) VAL=0.20 FALL=1
+  meas tran s3_tplh_040 TRIG v(A0) VAL=0.20 FALL=1 TARG v(S3) VAL=0.20 RISE=1
+  set curplottitle="Shanmuk-2025102056-Part1-Undervolting-040V-PL"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Undervolting-040V.svg v(A0)+1.0 v(S3)+0.5 v(C4) xlabel time ylabel voltage xlimit 0 12u
+.ENDC
+.END

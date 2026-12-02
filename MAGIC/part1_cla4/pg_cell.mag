@@ -1,0 +1,97 @@
+magic
+tech scmos
+timestamp 1796208091
+<< m5 >>
+rect 2 0 8 234
+rect 408 0 414 234
+rect 26 1 38 6
+rect 258 78 270 83
+<< m1 >>
+rect 26 1 31 6
+rect 258 78 263 83
+<< m123c >>
+rect 26 1 31 6
+rect 258 78 263 83
+rect 286 34 291 39
+rect 334 34 339 39
+rect 302 34 307 39
+rect 350 34 355 39
+rect 342 34 347 39
+rect 294 34 299 39
+<< m3 >>
+rect 26 1 38 6
+rect 258 78 270 83
+rect 62 94 67 179
+rect 286 34 291 179
+rect 334 34 339 179
+rect 94 114 99 189
+rect 302 34 307 189
+rect 350 34 355 189
+rect 342 34 347 199
+rect 342 34 347 199
+rect 214 134 219 209
+rect 294 34 299 219
+rect 294 34 299 219
+<< m345c >>
+rect 33 1 38 6
+rect 265 78 270 83
+<< m6c >>
+rect 26 1 32 7
+rect 2 1 8 7
+rect 258 78 264 84
+rect 408 78 414 84
+<< m6 >>
+rect 2 1 32 7
+rect 258 78 414 84
+<< m3c >>
+rect 62 94 67 99
+rect 62 174 67 179
+rect 286 174 291 179
+rect 334 174 339 179
+rect 94 114 99 119
+rect 94 184 99 189
+rect 302 184 307 189
+rect 350 184 355 189
+rect 342 194 347 199
+rect 214 134 219 139
+rect 214 204 219 209
+rect 294 214 299 219
+<< m2 >>
+rect 62 174 339 179
+rect 94 184 355 189
+rect 342 194 347 199
+rect 214 204 219 209
+rect 294 214 299 219
+rect 62 174 67 179
+rect 94 184 99 189
+rect 214 204 219 209
+rect 294 214 299 219
+rect 342 194 347 199
+use xor2 xxor
+timestamp 1796208091
+transform 1 0 24 0 1 0
+box 0 0 248 164
+use nor2 xnor
+timestamp 1796208091
+transform 1 0 272 0 1 0
+box 0 0 48 84
+use nand2 xnand
+timestamp 1796208091
+transform 1 0 320 0 1 0
+box 0 0 48 84
+<< labels >>
+rlabel m5 2 0 8 10 1 VSS
+port 1 nsew
+rlabel m5 408 228 414 234 1 VDD
+port 2 nsew
+rlabel m2 62 174 67 179 1 A
+port 3 nsew
+rlabel m2 94 184 99 189 1 B
+port 4 nsew
+rlabel m2 214 204 219 209 1 P
+port 5 nsew
+rlabel m2 294 214 299 219 1 PN
+port 6 nsew
+rlabel m2 342 194 347 199 1 GN
+port 7 nsew
+<< end >>

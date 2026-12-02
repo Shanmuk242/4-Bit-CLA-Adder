@@ -1,0 +1,64 @@
+* Part-I Block-Level Verification: PG_CELL, CLA_GEN, XOR2 (Sum), CLA4_CORE
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "cells.cir"
+
+VDD VDD 0 DC 1.8
+VSS VSS 0 DC 0
+
+* 1. PG_CELL verification (all 4 input combinations: 00, 01, 10, 11)
+XPG A_PG B_PG P_PG PN_PG GN_PG VDD VSS PG_CELL
+XL_P  P_PG  P_PGB  VDD VSS INV_X1
+XL_PN PN_PG PN_PGB VDD VSS INV_X1
+XL_GN GN_PG GN_PGB VDD VSS INV_X1
+VA_PG A_PG 0 PULSE(0 1.8 1n 50p 50p 1.95n 4n)
+VB_PG B_PG 0 PULSE(0 1.8 2n 50p 50p 3.95n 8n)
+
+* 2. Combinational CLA4_CORE verification + worst-case delay
+* Test vectors:
+*   0-2ns: A=0000, B=0000, C0=0 -> S=0000, C4=0
+*   2-4ns: A=0101, B=0011, C0=0 -> S=1000, C4=0 (5+3=8)
+*   4-6ns: A=1111, B=0000, C0=0 -> S=1111, C4=0
+*   6-8ns: A=1111, B=0000, C0=1 -> S=0000, C4=1 (worst-case C0->S3,C4)
+*   8-10ns: A=1010, B=0111, C0=1 -> S=0010, C4=1 (10+7+1=18 -> C4=1, S=2)
+XCLA4 A0 A1 A2 A3 B0 B1 B2 B3 C0 S0 S1 S2 S3 C4 VDD VSS CLA4_CORE
+XLS0 S0 S0B VDD VSS INV_X1
+XLS1 S1 S1B VDD VSS INV_X1
+XLS2 S2 S2B VDD VSS INV_X1
+XLS3 S3 S3B VDD VSS INV_X1
+XLC4 C4 C4B VDD VSS INV_X1
+
+VA0 A0 0 PWL(0 0 2.0n 0 2.05n 1.8 8.0n 1.8 8.05n 0)
+VA1 A1 0 PWL(0 0 4.0n 0 4.05n 1.8 8.0n 1.8 8.05n 1.8)
+VA2 A2 0 PWL(0 0 2.0n 0 2.05n 1.8 8.0n 1.8 8.05n 0)
+VA3 A3 0 PWL(0 0 4.0n 0 4.05n 1.8 10n 1.8)
+
+VB0 B0 0 PWL(0 0 2.0n 0 2.05n 1.8 4.0n 1.8 4.05n 0 8.0n 0 8.05n 1.8)
+VB1 B1 0 PWL(0 0 2.0n 0 2.05n 1.8 4.0n 1.8 4.05n 0 8.0n 0 8.05n 1.8)
+VB2 B2 0 PWL(0 0 8.0n 0 8.05n 1.8)
+VB3 B3 0 DC 0
+
+VC0 C0 0 PWL(0 0 6.0n 0 6.05n 1.8 10n 1.8)
+
+.TRAN 5p 10n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part1-Q3-Blocks"
+  run
+  * PG delays
+  meas tran tp_pg_p  TRIG v(A_PG) VAL=0.9 RISE=1 TARG v(P_PG)  VAL=0.9 RISE=1
+  meas tran tp_pg_pn TRIG v(A_PG) VAL=0.9 RISE=1 TARG v(PN_PG) VAL=0.9 FALL=1
+  meas tran tp_pg_gn TRIG v(B_PG) VAL=0.9 RISE=1 TARG v(GN_PG) VAL=0.9 FALL=1
+  * Worst-case C0 -> S0..S3, C4 at t=6.025ns
+  meas tran tpd_c0_s0 TRIG v(C0) VAL=0.9 RISE=1 TARG v(S0) VAL=0.9 FALL=1
+  meas tran tpd_c0_s1 TRIG v(C0) VAL=0.9 RISE=1 TARG v(S1) VAL=0.9 FALL=2
+  meas tran tpd_c0_s2 TRIG v(C0) VAL=0.9 RISE=1 TARG v(S2) VAL=0.9 FALL=2
+  meas tran tpd_c0_s3 TRIG v(C0) VAL=0.9 RISE=1 TARG v(S3) VAL=0.9 FALL=2
+  meas tran tpd_c0_c4 TRIG v(C0) VAL=0.9 RISE=1 TARG v(C4) VAL=0.9 RISE=1
+  set curplottitle="Shanmuk-2025102056-Part1-Q3-Blocks-PG-and-CLA4"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Q3-Blocks.svg v(A_PG)+14 v(B_PG)+12 v(P_PG)+10 v(PN_PG)+8 v(C0)+6 v(S0)+4 v(S3)+2 v(C4) xlabel time ylabel voltage xlimit 0 10n
+.ENDC
+.END

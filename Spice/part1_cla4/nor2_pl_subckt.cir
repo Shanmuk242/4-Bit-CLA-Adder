@@ -1,0 +1,26 @@
+* Real Magic 8.3.508 Post-Layout Extracted Subcircuit: nor2
+* NGSPICE file created from nor2.ext - technology: scmos
+
+
+.SUBCKT NOR2 A B Y VDD VSS
+M1000 Y B a_17_46# VDD CMOSP w=2.16u l=0.18u
++  ad=1.944p pd=6.12u as=1.3608p ps=3.42u
+M1001 VSS B Y VSS CMOSN w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=0.4536p ps=1.98u
+M1002 a_17_46# A VDD VDD CMOSP w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.944p ps=6.12u
+M1003 Y A VSS VSS CMOSN w=0.72u l=0.18u
++  ad=0.4536p pd=1.98u as=0.648p ps=3.24u
+C0 A Y 0.073762f
+C1 a_17_46# Y 4.65e-19
+C2 VSS A 0.057435f
+C3 VDD B 0.02757f
+C4 B Y 0.15049f
+C5 VSS B 0.057515f
+C6 VDD Y 0.024893f
+C7 a_17_46# A 1.13e-20
+C8 VSS Y 0.02234f
+C9 VDD A 0.028308f
+C10 a_17_46# VDD 5.66e-21
+.ends
+

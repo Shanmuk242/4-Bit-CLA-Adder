@@ -1,0 +1,30 @@
+* Part-I Q8 Full Synchronous CLA4_TOP Functional Verification (PL)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "cla4_top_pl_subckt.cir"
+VDD VDD 0 DC 1.8
+VSS VSS 0 DC 0
+XTOP A0 A1 A2 A3 B0 B1 B2 B3 C0 CLK S0 S1 S2 S3 C4 VDD VSS CLA4_TOP
+VCLK CLK 0 PULSE(0 1.8 1n 50p 50p 0.95n 2n)
+* Vectors latched at t=1n(0+0), 3n(5+3), 5n(15+0), 7n(15+0+1), 9n(10+7+1), 11n(15+15+1)
+VA0 A0 0 PWL(0 0 2.0n 0 2.05n 1.8 8.0n 1.8 8.05n 0 10.0n 0 10.05n 1.8)
+VA1 A1 0 PWL(0 0 4.0n 0 4.05n 1.8)
+VA2 A2 0 PWL(0 0 2.0n 0 2.05n 1.8 8.0n 1.8 8.05n 0 10.0n 0 10.05n 1.8)
+VA3 A3 0 PWL(0 0 4.0n 0 4.05n 1.8)
+VB0 B0 0 PWL(0 0 2.0n 0 2.05n 1.8 4.0n 1.8 4.05n 0 8.0n 0 8.05n 1.8)
+VB1 B1 0 PWL(0 0 2.0n 0 2.05n 1.8 4.0n 1.8 4.05n 0 8.0n 0 8.05n 1.8)
+VB2 B2 0 PWL(0 0 8.0n 0 8.05n 1.8)
+VB3 B3 0 PWL(0 0 10.0n 0 10.05n 1.8)
+VC0 C0 0 PWL(0 0 6.0n 0 6.05n 1.8)
+.TRAN 5p 14n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part1-Q8-CLA4-TOP-PL"
+  run
+  set curplottitle="Shanmuk-2025102056-Part1-Q8-CLA4-PostLayout"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Q8-CLA4-PostLayout.svg v(CLK)+12 v(C0)+10 v(S0)+8 v(S1)+6 v(S2)+4 v(S3)+2 v(C4) xlabel time ylabel voltage xlimit 0 14n
+.ENDC
+.END

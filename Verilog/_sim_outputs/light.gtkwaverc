@@ -1,0 +1,20 @@
+color_back ffffff
+color_baseline 000000
+color_black 000000
+color_white 000000
+color_grid d0d0d0
+color_grid2 e8e8e8
+color_time 000000
+color_timeb ffffff
+color_value 000000
+color_normal 0000cc
+color_0 0000cc
+color_1 0000cc
+color_trans 007700
+color_vbox 007700
+color_high 0000cc
+color_low 0000cc
+color_x cc0000
+use_big_fonts 1
+fontname_signals Monospace 11
+fontname_waves Monospace 11

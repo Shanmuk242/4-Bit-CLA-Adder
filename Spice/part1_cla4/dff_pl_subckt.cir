@@ -1,0 +1,79 @@
+* Real Magic 8.3.508 Post-Layout Extracted Subcircuit: dff
+* NGSPICE file created from dff.ext - technology: scmos
+
+
+.subckt dff_core VDD VSS D CLK QB a_17_50# a_17_14# a_53_14#
+M1000 a_53_14# CLK VDD VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.62p ps=5.4u
+M1001 a_17_50# D VDD VDD CMOSP w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.62p ps=5.4u
+M1002 VSS a_53_14# a_113_14# VSS CMOSN w=1.26u l=0.18u
++  ad=1.134p pd=4.32u as=0.7938p ps=2.52u
+M1003 a_113_14# CLK QB VSS CMOSN w=1.26u l=0.18u
++  ad=0.7938p pd=2.52u as=1.134p ps=4.32u
+M1004 a_17_14# CLK a_17_50# VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.134p ps=3.06u
+M1005 VSS CLK a_65_14# VSS CMOSN w=1.26u l=0.18u
++  ad=1.134p pd=4.32u as=0.7938p ps=2.52u
+M1006 a_65_14# a_17_14# a_53_14# VSS CMOSN w=1.26u l=0.18u
++  ad=0.7938p pd=2.52u as=1.134p ps=4.32u
+M1007 QB a_53_14# VDD VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.62p ps=5.4u
+M1008 a_17_14# D VSS VSS CMOSN w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.81p ps=3.6u
+C0 a_113_14# QB 0.010946f
+C1 VSS D 0.05352f
+C2 VDD CLK 0.171758f
+C3 a_17_14# CLK 0.273236f
+C4 a_113_14# VSS 5.66e-21
+C5 a_17_14# VDD 0.023332f
+C6 CLK QB 0.001601f
+C7 VDD QB 0.02016f
+C8 VSS CLK 0.11876f
+C9 a_53_14# CLK 0.118001f
+C10 a_17_14# VSS 0.103957f
+C11 a_17_14# a_65_14# 1.13e-20
+C12 a_53_14# VDD 0.108883f
+C13 a_53_14# a_17_14# 0.003458f
+C14 VSS QB 0.204838f
+C15 a_113_14# CLK 1.13e-20
+C16 VDD D 0.036325f
+C17 a_17_14# D 0.00161f
+C18 a_65_14# VSS 5.66e-21
+C19 a_53_14# QB 0.371977f
+C20 a_17_50# VDD 5.66e-21
+C21 a_53_14# VSS 0.04766f
+C22 a_17_50# a_17_14# 8.49e-20
+C23 a_53_14# a_65_14# 5.85e-20
+.ends
+
+.subckt inv_x1 VDD VSS A Y
+M1000 Y A VDD VDD CMOSP w=1.8u l=0.18u
++  ad=1.62p pd=5.4u as=1.62p ps=5.4u
+M1001 Y A VSS VSS CMOSN w=0.9u l=0.18u
++  ad=0.81p pd=3.6u as=0.81p ps=3.6u
+C0 VSS Y 0.01989f
+C1 A Y 0.075734f
+C2 VDD A 0.036305f
+C3 VDD Y 0.016689f
+C4 VSS A 0.05344f
+.ends
+
+.SUBCKT DFF D CLK Q VDD VSS
+Xxcore VDD VSS D CLK xout/A xcore/a_17_50# xcore/a_17_14# xcore/a_53_14# dff_core
+Xxout VDD VSS xout/A Q inv_x1
+C0 xout/A Q 0.292528f
+C1 VSS Q -2.09e-19
+C2 VSS D -1.57e-19
+C3 VDD CLK 0.008295f
+C4 xcore/a_17_14# CLK 0.005068f
+C5 VSS CLK -6.04e-20
+C6 VDD xout/A 0.021267f
+C7 xcore/a_17_50# D 0.004249f
+C8 VDD Q 0.009136f
+C9 VSS xout/A -2.54e-19
+C10 VDD D 0.01287f
+C11 xcore/a_17_50# CLK 0.002149f
+C12 xcore/a_53_14# xout/A 8.04e-19
+.ends
+

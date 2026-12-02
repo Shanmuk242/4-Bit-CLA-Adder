@@ -1,0 +1,47 @@
+* Real Magic 8.3.508 Post-Layout Extracted Subcircuit: aoi22_xnor
+* NGSPICE file created from aoi22_xnor.ext - technology: scmos
+
+
+.SUBCKT AOI22_XNOR A B AB BB YN VDD VSS
+M1000 YN AB a_5_46# VDD CMOSP w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1001 a_5_46# BB VDD VDD CMOSP w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1002 a_49_14# AB VSS VSS CMOSN w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.6804p ps=2.34u
+M1003 VSS BB a_17_14# VSS CMOSN w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.6804p ps=2.34u
+M1004 a_5_46# B YN VDD CMOSP w=2.16u l=0.18u
++  ad=1.944p pd=6.12u as=1.3608p ps=3.42u
+M1005 VDD A a_5_46# VDD CMOSP w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.944p ps=6.12u
+M1006 YN B a_49_14# VSS CMOSN w=1.08u l=0.18u
++  ad=0.972p pd=3.96u as=0.6804p ps=2.34u
+M1007 a_17_14# A YN VSS CMOSN w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.972p ps=3.96u
+C0 BB YN 0.001198f
+C1 VSS B 0.048841f
+C2 VDD YN 0.013023f
+C3 a_5_46# YN 0.018101f
+C4 VSS A 0.048841f
+C5 VDD BB 0.028329f
+C6 a_5_46# BB 0.001612f
+C7 a_49_14# VSS 5.66e-21
+C8 a_5_46# VDD 0.011824f
+C9 AB YN 0.075776f
+C10 VSS YN 0.035171f
+C11 a_17_14# YN 0.010909f
+C12 VSS BB 0.049525f
+C13 VDD AB 0.027619f
+C14 a_5_46# AB 0.001929f
+C15 B YN 0.076985f
+C16 A YN 0.001601f
+C17 VSS AB 0.049445f
+C18 VDD B 0.027619f
+C19 a_49_14# YN 0.020398f
+C20 a_5_46# B 0.001612f
+C21 VDD A 0.028334f
+C22 a_5_46# A 0.001929f
+C23 a_17_14# VSS 5.66e-21
+.ends
+

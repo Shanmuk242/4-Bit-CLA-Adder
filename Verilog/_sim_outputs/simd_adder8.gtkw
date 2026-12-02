@@ -1,0 +1,18 @@
+[timestart] 0
+[size] 1280 680
+[pos] -1 -1
+*-15.5 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@200
+-Shanmuk_2025102056_Part3_Q1_SIMD8
+@28
+tb_simd_adder8.simd_mode
+@24
+tb_simd_adder8.a[7:0]
+tb_simd_adder8.b[7:0]
+@28
+tb_simd_adder8.cin
+@24
+tb_simd_adder8.sum[7:0]
+@28
+tb_simd_adder8.cout_low
+tb_simd_adder8.cout

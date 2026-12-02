@@ -1,0 +1,25 @@
+* Real Magic 8.3.508 Post-Layout Extracted Subcircuit: nand2
+* NGSPICE file created from nand2.ext - technology: scmos
+
+
+.SUBCKT NAND2 A B Y VDD VSS
+M1000 VDD B Y VDD CMOSP w=1.44u l=0.18u
++  ad=1.296p pd=4.68u as=0.9072p ps=2.7u
+M1001 Y B a_17_14# VSS CMOSN w=1.08u l=0.18u
++  ad=0.972p pd=3.96u as=0.6804p ps=2.34u
+M1002 Y A VDD VDD CMOSP w=1.44u l=0.18u
++  ad=0.9072p pd=2.7u as=1.296p ps=4.68u
+M1003 a_17_14# A VSS VSS CMOSN w=1.08u l=0.18u
++  ad=0.6804p pd=2.34u as=0.972p ps=3.96u
+C0 VSS A 0.049445f
+C1 A Y 0.075009f
+C2 B VDD 0.044295f
+C3 VSS a_17_14# 5.66e-21
+C4 VSS B 0.048821f
+C5 a_17_14# Y 3.46e-19
+C6 B Y 0.151135f
+C7 VDD Y 0.021483f
+C8 VSS Y 0.030798f
+C9 A VDD 0.044295f
+.ends
+

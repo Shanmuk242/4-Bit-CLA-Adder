@@ -1,0 +1,76 @@
+magic
+tech scmos
+timestamp 1796208091
+<< nwell >>
+rect -4 38 68 88
+<< pwell >>
+rect -4 -4 68 38
+<< m1 >>
+rect 0 0 64 6
+rect 0 78 64 84
+rect 14 34 19 39
+rect 30 34 35 39
+rect 46 34 51 39
+rect 14 34 19 39
+rect 30 34 35 39
+rect 46 34 51 39
+rect 22 65 26 84
+rect 38 0 42 19
+rect 6 55 11 69
+rect 38 55 43 69
+rect 54 15 59 69
+rect 6 15 11 25
+rect 54 34 59 39
+<< psc >>
+rect 2 1 6 5
+rect 50 1 54 5
+<< nsc >>
+rect 2 79 6 83
+rect 50 79 54 83
+<< ndiff >>
+rect 5 14 43 26
+rect 43 14 59 24
+<< pdiff >>
+rect 5 46 59 70
+<< poly >>
+rect 15 11 17 73
+rect 13 33 19 39
+rect 31 11 33 73
+rect 29 33 35 39
+rect 47 11 49 73
+rect 45 33 51 39
+<< pc >>
+rect 14 34 18 38
+rect 30 34 34 38
+rect 46 34 50 38
+<< pdc >>
+rect 22 65 26 69
+rect 6 65 10 69
+rect 38 65 42 69
+rect 54 65 58 69
+<< ndc >>
+rect 38 15 42 19
+rect 54 15 58 19
+rect 6 15 10 19
+<< m2c >>
+rect 6 55 11 60
+rect 38 55 43 60
+rect 6 20 11 25
+rect 54 20 59 25
+<< m2 >>
+rect 6 55 43 60
+rect 6 20 59 25
+<< labels >>
+rlabel m1 0 78 64 84 1 VDD
+port 1 nsew
+rlabel m1 0 0 64 6 1 VSS
+port 2 nsew
+rlabel m1 14 34 19 39 1 A
+port 3 nsew
+rlabel m1 30 34 35 39 1 B
+port 4 nsew
+rlabel m1 46 34 51 39 1 C
+port 5 nsew
+rlabel m1 54 34 59 39 1 Y
+port 6 nsew
+<< end >>

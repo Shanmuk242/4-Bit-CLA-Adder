@@ -1,0 +1,75 @@
+timestamp 1796208091
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use nor2 xnor 1 0 272 0 1 0
+use nand2 xnand 1 0 320 0 1 0
+use xor2 xxor 1 0 24 0 1 0
+port "P" 5 214 204 219 209 m2
+port "VSS" 1 2 0 8 10 m5
+port "GN" 7 342 194 347 199 m2
+port "B" 4 94 184 99 189 m2
+port "PN" 6 294 214 299 219 m2
+port "A" 3 62 174 67 179 m2
+port "VDD" 2 408 228 414 234 m5
+node "P" 2 282.363 214 204 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 375 160 0 0 0 0 0 0
+node "VSS" 4 1583.72 2 0 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 25 20 60 34 25 20 1470 516 180 72
+node "GN" 3 323.329 342 194 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 825 340 0 0 0 0 0 0
+node "B" 12 2398.48 94 184 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 1380 592 1925 800 0 0 0 0 0 0
+node "PN" 4 341.601 294 214 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 925 380 0 0 0 0 0 0
+node "A" 12 2603.7 62 174 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50 40 1460 624 1875 780 0 0 0 0 0 0
+node "VDD" 4 2548.83 408 228 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 25 20 60 34 25 20 1470 516 936 324
+cap "VDD" "A" 5.06389
+cap "VDD" "PN" 2.46168
+cap "VDD" "B" 5.06389
+cap "A" "PN" 556.533
+cap "VDD" "GN" 2.46168
+cap "A" "B" 531.433
+cap "A" "GN" 547.23
+cap "PN" "B" 588.755
+cap "A" "P" 10.148
+cap "B" "GN" 599.195
+cap "B" "P" 10.148
+cap "xnor/VDD" "xnor/A" 12.3011
+cap "xnor/VSS" "xnor/A" -0.0765384
+cap "xnor/VDD" "xnor/Y" 8.76229
+cap "xnor/A" "xnor/a_17_46#" 5.05092
+cap "xnor/VSS" "xnor/Y" -0.112807
+cap "xnor/A" "xnor/Y" -68.5872
+cap "xnor/B" "xnor/Y" -34.5108
+cap "xnor/a_17_46#" "xnor/Y" 12.6445
+cap "xnor/B" "xnor/a_17_46#" 2.52
+cap "xnor/VSS" "xnor/Y" -3.46945e-18
+cap "xnor/VDD" "xnand/Y" 9.25106
+cap "xnor/VSS" "xnand/Y" -0.092683
+cap "xnor/B" "xnor/Y" 8.04809
+cap "xnor/VDD" "VDD" 17.0661
+cap "xnand/A" "xnand/Y" -64.7453
+cap "xnand/B" "xnand/Y" -66.7451
+cap "xnor/VDD" "xnor/B" 8.64475
+cap "xnor/VSS" "xnor/B" -0.157036
+cap "xnor/VDD" "xnand/A" 13.1573
+cap "xnor/VSS" "xnand/A" -0.0765384
+cap "xnor/VDD" "xnand/B" 14.8794
+cap "xnor/VSS" "xnand/B" -0.136912
+cap "xxor/B" "xxor/A" 3.55271e-15
+cap "xxor/m1_78_34#" "xxor/B" 15.9
+cap "xxor/m1_46_34#" "xxor/A" 31.8
+cap "xxor/Y" "xxor/m1_142_34#" 31.8
+merge "xnand/VSS" "xxor/VSS" -31.6173 0 0 0 0 0 0 0 0 -336 -100 0 0 0 0 0 -24 0 0 0 0 0 0 0 0 0 0
+merge "xxor/VSS" "xnor/VSS"
+merge "xnand/VDD" "xxor/VDD" -1099.85 0 0 0 0 -400 -116 0 0 0 0 0 0 0 0 -25 -44 0 0 0 0 0 0 0 0 -474 -164
+merge "xxor/VDD" "VDD"
+merge "VDD" "xnor/VDD"
+merge "xnor/Y" "PN" -76.9157 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 -310 -129 0 0 0 0 0 0
+merge "xnand/Y" "GN" -145.033 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -10 -9 -500 -200 0 0 0 0 0 0
+merge "xxor/Y" "P" -115.168 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xxor/xia/VSS" "VSS" -34.1356 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0 0 0 0 0
+merge "xnand/A" "xnor/A" -596.459 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -210 -99 -750 -320 0 0 0 0 0 0
+merge "xnor/A" "xxor/A"
+merge "xxor/A" "A"
+merge "xxor/B" "xnand/B" -819.869 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -45 -290 -131 -955 -464 0 0 0 0 0 0
+merge "xnand/B" "xnor/B"
+merge "xnor/B" "B"

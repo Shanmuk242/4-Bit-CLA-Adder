@@ -1,0 +1,54 @@
+magic
+tech scmos
+timestamp 1796208091
+<< m1 >>
+rect 0 0 152 6
+rect 0 78 152 84
+<< m123c >>
+rect 38 34 43 39
+rect 54 34 59 39
+rect 94 34 99 39
+rect 46 34 51 39
+rect 86 34 91 39
+<< m3 >>
+rect 38 34 43 99
+rect 54 34 59 109
+rect 94 34 99 119
+rect 46 34 51 129
+rect 46 34 51 129
+rect 86 34 91 129
+rect 86 34 91 129
+<< m3c >>
+rect 38 94 43 99
+rect 54 104 59 109
+rect 94 114 99 119
+rect 46 124 51 129
+rect 86 124 91 129
+<< m2 >>
+rect 38 94 43 99
+rect 54 104 59 109
+rect 94 114 99 119
+rect 46 124 91 129
+rect 38 94 43 99
+rect 54 104 59 109
+rect 94 114 99 119
+use nand2 x1
+timestamp 1796208091
+transform 1 0 24 0 1 0
+box 0 0 48 84
+use inv_x1 x2
+timestamp 1796208091
+transform 1 0 72 0 1 0
+box 0 0 32 84
+<< labels >>
+rlabel m1 0 0 152 6 1 VSS
+port 1 nsew
+rlabel m1 0 78 152 84 1 VDD
+port 2 nsew
+rlabel m2 38 94 43 99 1 A
+port 3 nsew
+rlabel m2 54 104 59 109 1 B
+port 4 nsew
+rlabel m2 94 114 99 119 1 Y
+port 5 nsew
+<< end >>

@@ -1,0 +1,964 @@
+timestamp 1796208091
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use inv_x1 xload0 1 0 272 0 1 1992
+use dff xdffs0 1 0 24 0 1 1992
+use dff xdffs1 1 0 304 0 1 1992
+use inv_x1 xload1 1 0 552 0 1 1992
+use inv_x1 xload2 1 0 832 0 1 1992
+use dff xdffs2 1 0 584 0 1 1992
+use dff xdffs3 1 0 864 0 1 1992
+use inv_x1 xload3 1 0 1112 0 1 1992
+use dff xdffc4 1 0 1144 0 1 1992
+use inv_x1 xload4 1 0 1392 0 1 1992
+use cla4_core xcore 1 0 24 0 1 354
+use dff xdffa0 1 0 24 0 1 0
+use dff xdffa1 1 0 272 0 1 0
+use dff xdffa2 1 0 520 0 1 0
+use dff xdffa3 1 0 768 0 1 0
+use dff xdffb0 1 0 1016 0 1 0
+use dff xdffb1 1 0 1264 0 1 0
+use dff xdffb2 1 0 1512 0 1 0
+use dff xdffb3 1 0 1760 0 1 0
+use dff xdffc0 1 0 2008 0 1 0
+port "CLK" 12 2484 2322 2489 2327 m2
+port "C0" 11 2444 2322 2449 2327 m2
+port "B3" 10 2424 2322 2429 2327 m2
+port "B2" 9 2404 2322 2409 2327 m2
+port "B1" 8 2384 2322 2389 2327 m2
+port "B0" 7 2364 2322 2369 2327 m2
+port "A3" 6 2344 2322 2349 2327 m2
+port "A2" 5 2324 2322 2329 2327 m2
+port "A1" 4 2304 2322 2309 2327 m2
+port "A0" 3 2284 2322 2289 2327 m2
+port "VSS" 1 2 0 8 10 m5
+port "C4" 17 2464 2322 2469 2327 m2
+port "S3" 16 2554 2322 2559 2327 m2
+port "S2" 15 2534 2322 2539 2327 m2
+port "S1" 14 2514 2322 2519 2327 m2
+port "S0" 13 2494 2322 2499 2327 m2
+port "VDD" 2 2602 2326 2608 2332 m5
+node "m2_214_114#" 68 6787.03 214 114 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 13270 5348 450 220 8415 3376 0 0 0 0
+node "m2_462_114#" 65 3848.18 462 114 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12180 4912 600 280 8365 3356 0 0 0 0
+node "m2_710_114#" 62 3675.24 710 114 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 11090 4476 750 340 8315 3336 0 0 0 0
+node "m2_958_114#" 59 3502.3 958 114 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10000 4040 900 400 8265 3316 0 0 0 0
+node "m2_1206_114#" 56 3329.35 1206 114 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8910 3604 1050 460 8215 3296 0 0 0 0
+node "m2_1454_114#" 53 3156.41 1454 114 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7820 3168 1200 520 8165 3276 0 0 0 0
+node "m2_1702_114#" 50 2983.47 1702 114 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6730 2732 1350 580 8115 3256 0 0 0 0
+node "m2_1810_1822#" 46 2810.52 1810 1822 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5640 2296 1500 640 8065 3236 0 0 0 0
+node "m2_1820_1822#" 43 2919.02 1820 1822 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4550 1860 1650 700 8015 3216 0 0 0 0
+node "m2_1182_2096#" 38 10633.8 1182 2096 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9630 3892 950 420 1145 468 0 0 0 0
+node "m2_62_2096#" 56 17057.1 62 2096 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14880 5992 1200 520 1295 528 0 0 0 0
+node "m2_342_2096#" 53 15463 342 2096 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 13630 5492 1400 600 1395 568 0 0 0 0
+node "m2_622_2096#" 50 13950.7 622 2096 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12380 4992 1600 680 1495 608 0 0 0 0
+node "m2_902_2096#" 47 15237 902 2096 v2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 11130 4492 1800 760 1595 648 0 0 0 0
+node "CLK" 155 47100 2484 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 24485 9964 13475 5560 9965 3996 0 0 0 0
+node "C0" 39 2604.59 2444 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2065 856 1125 480 10065 4036 0 0 0 0
+node "B3" 43 2797.72 2424 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3205 1312 1025 440 10165 4076 0 0 0 0
+node "B2" 46 2990.85 2404 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4345 1768 925 400 10265 4116 0 0 0 0
+node "B1" 50 3183.97 2384 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5485 2224 825 360 10365 4156 0 0 0 0
+node "B0" 53 3377.1 2364 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6625 2680 725 320 10465 4196 0 0 0 0
+node "A3" 57 3570.22 2344 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7765 3136 625 280 10565 4236 0 0 0 0
+node "A2" 61 3763.35 2324 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8905 3592 525 240 10665 4276 0 0 0 0
+node "A1" 64 3956.47 2304 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10045 4048 425 200 10765 4316 0 0 0 0
+node "A0" 68 16189.2 2284 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 11185 4504 325 160 10865 4356 0 0 0 0
+node "VSS" 71 38497.9 2 0 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 350 280 350 280 840 476 350 280 14952 5204 19164 6424
+node "m1_1414_2026#" 3 342.315 1414 2026 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 725 300 0 0 0 0 0 0
+node "C4" 25 7638.81 2464 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 5750 2340 900 400 905 372 0 0 0 0
+node "m1_1134_2026#" 5 423.508 1134 2026 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 1375 560 0 0 0 0 0 0
+node "S3" 33 9942.61 2554 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 7600 3080 2200 920 255 112 0 0 0 0
+node "m1_854_2026#" 4 406.054 854 2026 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 1225 500 0 0 0 0 0 0
+node "S2" 37 11499.5 2534 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 8900 3600 1900 800 405 172 0 0 0 0
+node "m1_574_2026#" 4 388.6 574 2026 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 1075 440 0 0 0 0 0 0
+node "S1" 40 13056.3 2514 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 10200 4120 1600 680 555 232 0 0 0 0
+node "m1_294_2026#" 4 371.146 294 2026 m123c 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 50 40 925 380 0 0 0 0 0 0
+node "S0" 44 2849.21 2494 2322 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25 20 11500 4640 1300 560 705 292 0 0 0 0
+node "VDD" 84 54300.1 2602 2326 m5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 350 280 350 280 840 476 350 280 14952 5204 31500 10536
+cap "m2_214_114#" "B2" 13.1973
+cap "m2_710_114#" "A1" 16.6404
+cap "m2_1454_114#" "B1" 4379.23
+cap "m2_1810_1822#" "B3" 3397.58
+cap "m2_1820_1822#" "C0" 2906.76
+cap "m2_1182_2096#" "m2_342_2096#" 12.7604
+cap "m1_854_2026#" "m2_62_2096#" 9.72531
+cap "m1_1134_2026#" "m2_622_2096#" 9.72531
+cap "m2_902_2096#" "A3" 7.02647
+cap "m2_462_114#" "B1" 13.1973
+cap "m2_1206_114#" "C0" 13.1973
+cap "m2_214_114#" "m2_958_114#" 22.8382
+cap "m2_1182_2096#" "A0" 6.95632
+cap "B0" "m2_62_2096#" 6.95632
+cap "CLK" "m2_342_2096#" 16.964
+cap "C4" "m2_622_2096#" 3.51323
+cap "m2_902_2096#" "A1" 7.02647
+cap "VDD" "A3" 8.25287
+cap "A2" "B1" 13.1973
+cap "m2_902_2096#" "m2_710_114#" 9.64097
+cap "B0" "m2_1702_114#" 16.6404
+cap "m2_1182_2096#" "m2_1810_1822#" 9.8945
+cap "CLK" "A0" 98.5421
+cap "S0" "m2_62_2096#" 4796.59
+cap "S1" "m2_342_2096#" 4253.78
+cap "S3" "B3" 3.51323
+cap "VDD" "A1" 8.25287
+cap "CLK" "m2_1810_1822#" 13.2674
+cap "B0" "m2_1454_114#" 16.6404
+cap "S1" "A0" 3.51323
+cap "VDD" "m2_710_114#" 4.04255
+cap "B0" "m2_462_114#" 13.1973
+cap "B1" "A3" 13.1973
+cap "B2" "m2_62_2096#" 6.95632
+cap "C0" "m2_342_2096#" 6.95632
+cap "VDD" "m2_902_2096#" 4.21032
+cap "A2" "B0" 13.1973
+cap "S3" "CLK" 23.3164
+cap "A1" "B1" 13.1973
+cap "A0" "C0" 13.521
+cap "m2_958_114#" "m2_62_2096#" 9.64097
+cap "m2_1702_114#" "B2" 3888.4
+cap "S0" "A2" 3.44308
+cap "S1" "S3" 23.3866
+cap "m2_710_114#" "B1" 13.1973
+cap "m2_1454_114#" "B2" 4181.46
+cap "m2_214_114#" "B3" 13.1973
+cap "m2_1810_1822#" "C0" 3199.81
+cap "m2_958_114#" "m2_1702_114#" 22.5847
+cap "m1_1134_2026#" "m2_342_2096#" 9.72531
+cap "B0" "A3" 13.1973
+cap "m2_462_114#" "B2" 13.1973
+cap "m2_1454_114#" "m2_958_114#" 22.5847
+cap "C4" "m2_342_2096#" 3.51323
+cap "m2_902_2096#" "B1" 7.02647
+cap "B0" "A1" 13.1973
+cap "A2" "B2" 13.1973
+cap "m2_1182_2096#" "m2_214_114#" 10.148
+cap "m2_462_114#" "m2_958_114#" 22.5847
+cap "C4" "A0" 3.51323
+cap "S0" "A3" 3.44308
+cap "m1_294_2026#" "m2_62_2096#" 20.3345
+cap "m1_574_2026#" "m2_342_2096#" 20.3345
+cap "S2" "m2_622_2096#" 3710.9
+cap "S3" "C0" 3.51323
+cap "VDD" "B1" 8.25287
+cap "B0" "m2_710_114#" 13.1973
+cap "CLK" "m2_214_114#" 82.5289
+cap "A2" "m2_958_114#" 16.6404
+cap "S0" "A1" 3.44308
+cap "B0" "m2_902_2096#" 7.02647
+cap "S3" "m1_1134_2026#" 906.755
+cap "B2" "A3" 13.1973
+cap "B3" "m2_62_2096#" 6.95632
+cap "VDD" "m1_854_2026#" 2.53194
+cap "S3" "C4" 3.51323
+cap "S0" "m2_902_2096#" 13.3376
+cap "A1" "B2" 13.1973
+cap "m2_1702_114#" "B3" 3690.63
+cap "m2_958_114#" "A3" 5360.88
+cap "VDD" "B0" 8.25287
+cap "m2_710_114#" "B2" 13.1973
+cap "m2_1454_114#" "B3" 13.1973
+cap "m2_214_114#" "C0" 13.1973
+cap "m2_958_114#" "A1" 16.6404
+cap "m2_1820_1822#" "m2_622_2096#" 9.38743
+cap "m2_1182_2096#" "m2_62_2096#" 1034.05
+cap "VDD" "S0" 2.53194
+cap "m2_462_114#" "B3" 13.1973
+cap "m2_710_114#" "m2_958_114#" 1306.96
+cap "m2_1206_114#" "m2_622_2096#" 9.38743
+cap "m2_1182_2096#" "m2_1702_114#" 9.8945
+cap "CLK" "m2_62_2096#" 6.88616
+cap "m2_902_2096#" "B2" 7.02647
+cap "B0" "B1" 13.1973
+cap "A2" "B3" 13.1973
+cap "CLK" "m2_1702_114#" 23.1619
+cap "m2_902_2096#" "m2_958_114#" 9.64097
+cap "m2_1182_2096#" "m2_1454_114#" 9.8945
+cap "S1" "m2_62_2096#" 19.8733
+cap "S2" "m2_342_2096#" 19.8733
+cap "VDD" "B2" 8.25287
+cap "CLK" "m2_1454_114#" 33.0564
+cap "m2_462_114#" "m2_1182_2096#" 9.8945
+cap "m2_1206_114#" "m2_1820_1822#" 22.8382
+cap "S0" "B1" 3.44308
+cap "S2" "A0" 3.51323
+cap "VDD" "m2_958_114#" 4.04255
+cap "CLK" "m2_462_114#" 72.6344
+cap "A2" "m2_1182_2096#" 6.95632
+cap "B3" "A3" 13.1973
+cap "C0" "m2_62_2096#" 6.95632
+cap "m2_622_2096#" "m2_342_2096#" 1374.67
+cap "A2" "CLK" 76.4012
+cap "S0" "m1_854_2026#" 9.47177
+cap "B1" "B2" 13.1973
+cap "A1" "B3" 13.1973
+cap "m2_1702_114#" "C0" 13.1973
+cap "A0" "m2_622_2096#" 6.95632
+cap "S0" "B0" 3.44308
+cap "S1" "A2" 3.51323
+cap "S2" "S3" 23.3866
+cap "m2_958_114#" "B1" 13.1973
+cap "m2_710_114#" "B3" 13.1973
+cap "m2_1454_114#" "C0" 13.1973
+cap "m2_1810_1822#" "m2_622_2096#" 9.38743
+cap "m2_1820_1822#" "m2_342_2096#" 9.38743
+cap "m2_1182_2096#" "A3" 6.95632
+cap "m1_1134_2026#" "m2_62_2096#" 9.72531
+cap "VDD" "m1_294_2026#" 2.53194
+cap "m2_462_114#" "C0" 13.1973
+cap "m2_1206_114#" "m2_342_2096#" 9.38743
+cap "m2_1820_1822#" "A0" 16.964
+cap "m2_1182_2096#" "A1" 6.95632
+cap "CLK" "A3" 66.5067
+cap "C4" "m2_62_2096#" 3.51323
+cap "m2_902_2096#" "B3" 7.02647
+cap "B0" "B2" 13.1973
+cap "A2" "C0" 13.1973
+cap "m2_1182_2096#" "m2_710_114#" 9.8945
+cap "m2_1206_114#" "A0" 16.964
+cap "m2_1820_1822#" "m2_1810_1822#" 1507.01
+cap "CLK" "A1" 86.2957
+cap "m1_574_2026#" "m2_62_2096#" 9.72531
+cap "S1" "A3" 3.51323
+cap "S3" "m2_622_2096#" 19.8733
+cap "VDD" "B3" 8.25287
+cap "B0" "m2_958_114#" 5163.11
+cap "CLK" "m2_710_114#" 62.7399
+cap "m2_1206_114#" "m2_1810_1822#" 22.5847
+cap "m2_902_2096#" "m2_1182_2096#" 13.084
+cap "S0" "B2" 3.44308
+cap "S1" "A1" 3.51323
+cap "CLK" "m2_902_2096#" 17.0342
+cap "C0" "A3" 13.1973
+cap "VDD" "m2_1182_2096#" 4.12644
+cap "A2" "C4" 3.51323
+cap "S1" "m2_902_2096#" 13.6613
+cap "B1" "B3" 13.1973
+cap "A1" "C0" 13.1973
+cap "A0" "m2_342_2096#" 6.95632
+cap "VDD" "CLK" 8.33676
+cap "m2_958_114#" "B2" 13.1973
+cap "m2_710_114#" "C0" 13.1973
+cap "m2_214_114#" "m2_622_2096#" 9.64097
+cap "m2_1810_1822#" "m2_342_2096#" 9.38743
+cap "VDD" "S1" 2.53194
+cap "S0" "m1_294_2026#" 620.302
+cap "m2_1810_1822#" "A0" 16.964
+cap "C4" "A3" 3.51323
+cap "m2_1182_2096#" "B1" 6.95632
+cap "m2_902_2096#" "C0" 7.02647
+cap "B0" "B3" 13.1973
+cap "m2_1820_1822#" "m2_214_114#" 23.0918
+cap "C4" "A1" 3.51323
+cap "CLK" "B1" 46.7177
+cap "S2" "m2_62_2096#" 19.8733
+cap "S3" "m2_342_2096#" 19.8733
+cap "VDD" "C0" 8.25287
+cap "m2_1206_114#" "m2_214_114#" 22.8382
+cap "S0" "B3" 3.44308
+cap "S1" "B1" 3.51323
+cap "S3" "A0" 3.51323
+cap "m2_902_2096#" "m1_1134_2026#" 20.3345
+cap "B0" "m2_1182_2096#" 6.95632
+cap "CLK" "m1_854_2026#" 9.72531
+cap "C4" "m2_902_2096#" 3.51323
+cap "m2_622_2096#" "m2_62_2096#" 22.9785
+cap "VDD" "m1_1134_2026#" 2.53194
+cap "B0" "CLK" 56.6122
+cap "S1" "m1_854_2026#" 9.72531
+cap "B2" "B3" 13.1973
+cap "B1" "C0" 13.1973
+cap "m2_1702_114#" "m2_622_2096#" 9.38743
+cap "VDD" "C4" 2.53194
+cap "S1" "B0" 3.51323
+cap "S2" "A2" 3.51323
+cap "S0" "CLK" 5001.54
+cap "m2_958_114#" "B3" 13.1973
+cap "m2_214_114#" "m2_342_2096#" 9.64097
+cap "m2_1454_114#" "m2_622_2096#" 9.38743
+cap "m2_1820_1822#" "m2_62_2096#" 9.64097
+cap "VDD" "m1_574_2026#" 2.53194
+cap "S0" "S1" 22.8094
+cap "m2_214_114#" "A0" 6833.67
+cap "m2_462_114#" "m2_622_2096#" 9.38743
+cap "m2_1206_114#" "m2_62_2096#" 9.64097
+cap "m2_1820_1822#" "m2_1702_114#" 22.8382
+cap "m2_1182_2096#" "B2" 6.95632
+cap "B0" "C0" 13.1973
+cap "m2_1810_1822#" "m2_214_114#" 22.8382
+cap "m2_1182_2096#" "m2_958_114#" 9.8945
+cap "m2_1206_114#" "m2_1702_114#" 22.5847
+cap "m2_1820_1822#" "m2_1454_114#" 22.8382
+cap "C4" "B1" 3.51323
+cap "CLK" "B2" 36.8232
+cap "S2" "A3" 3.51323
+cap "A2" "m2_622_2096#" 6.95632
+cap "VDD" "m1_1414_2026#" 2.53194
+cap "CLK" "m2_958_114#" 52.8454
+cap "m2_462_114#" "m2_1820_1822#" 22.8382
+cap "m2_1206_114#" "m2_1454_114#" 1386.88
+cap "S0" "C0" 3.44308
+cap "S1" "B2" 3.51323
+cap "S2" "A1" 3.51323
+cap "m2_1206_114#" "m2_462_114#" 22.5847
+cap "A2" "m2_1820_1822#" 16.6404
+cap "m2_342_2096#" "m2_62_2096#" 1334.71
+cap "m2_622_2096#" "A3" 6.95632
+cap "A2" "m2_1206_114#" 16.6404
+cap "B0" "C4" 3.51323
+cap "S0" "m1_1134_2026#" 9.47177
+cap "S2" "m2_902_2096#" 13.6613
+cap "B2" "C0" 13.1973
+cap "m2_1702_114#" "m2_342_2096#" 9.38743
+cap "A0" "m2_62_2096#" 6.95632
+cap "A1" "m2_622_2096#" 6.95632
+cap "m1_294_2026#" "CLK" 9.72531
+cap "S0" "C4" 3.44308
+cap "m2_958_114#" "C0" 13.1973
+cap "m2_710_114#" "m2_622_2096#" 9.38743
+cap "m2_1454_114#" "m2_342_2096#" 9.38743
+cap "A0" "m2_1702_114#" 16.964
+cap "m2_1810_1822#" "m2_62_2096#" 9.64097
+cap "m2_1820_1822#" "A3" 16.6404
+cap "VDD" "S2" 2.53194
+cap "S0" "m1_574_2026#" 9.47177
+cap "m2_462_114#" "m2_342_2096#" 9.38743
+cap "m2_1206_114#" "A3" 16.6404
+cap "m2_1454_114#" "A0" 16.964
+cap "m2_1810_1822#" "m2_1702_114#" 1466.8
+cap "m2_1820_1822#" "A1" 16.6404
+cap "m2_1182_2096#" "B3" 6.95632
+cap "m2_902_2096#" "m2_622_2096#" 1414.95
+cap "m2_462_114#" "A0" 16.964
+cap "m2_1820_1822#" "m2_710_114#" 22.8382
+cap "m2_1206_114#" "A1" 16.6404
+cap "m2_1810_1822#" "m2_1454_114#" 22.5847
+cap "C4" "B2" 3.51323
+cap "CLK" "B3" 26.9287
+cap "S3" "m2_62_2096#" 19.8733
+cap "A2" "m2_342_2096#" 6.95632
+cap "VDD" "m2_622_2096#" 4.21032
+cap "A2" "A0" 13.521
+cap "m2_462_114#" "m2_1810_1822#" 22.5847
+cap "m2_1206_114#" "m2_710_114#" 22.5847
+cap "m2_902_2096#" "m2_1820_1822#" 9.64097
+cap "S1" "B3" 3.51323
+cap "S2" "B1" 3.51323
+cap "m2_1206_114#" "m2_902_2096#" 9.64097
+cap "A2" "m2_1810_1822#" 16.6404
+cap "CLK" "m2_1182_2096#" 348.406
+cap "m2_342_2096#" "A3" 6.95632
+cap "VDD" "m2_1820_1822#" 4.12644
+cap "S2" "m1_854_2026#" 811.355
+cap "A0" "A3" 13.521
+cap "B3" "C0" 13.1973
+cap "A1" "m2_342_2096#" 6.95632
+cap "B1" "m2_622_2096#" 6.95632
+cap "VDD" "m2_1206_114#" 4.04255
+cap "S1" "CLK" 23.3164
+cap "S2" "B0" 3.51323
+cap "S3" "A2" 3.51323
+cap "A0" "A1" 13.521
+cap "m2_214_114#" "m2_62_2096#" 9.8945
+cap "m2_710_114#" "m2_342_2096#" 9.38743
+cap "m2_1810_1822#" "A3" 16.6404
+cap "S0" "S2" 22.8094
+cap "m2_214_114#" "m2_1702_114#" 22.8382
+cap "m2_710_114#" "A0" 16.964
+cap "m2_1810_1822#" "A1" 16.6404
+cap "m2_1820_1822#" "B1" 16.6404
+cap "m2_1182_2096#" "C0" 6.95632
+cap "m2_902_2096#" "m2_342_2096#" 23.3022
+cap "m1_854_2026#" "m2_622_2096#" 20.3345
+cap "m2_1206_114#" "B1" 4672.28
+cap "m2_214_114#" "m2_1454_114#" 22.8382
+cap "m2_1810_1822#" "m2_710_114#" 22.5847
+cap "C4" "B3" 3.51323
+cap "CLK" "C0" 17.0342
+cap "B0" "m2_622_2096#" 6.95632
+cap "S3" "A3" 3.51323
+cap "m2_902_2096#" "A0" 7.02647
+cap "VDD" "m2_342_2096#" 4.21032
+cap "m2_462_114#" "m2_214_114#" 1227.29
+cap "m2_902_2096#" "m2_1810_1822#" 9.64097
+cap "S1" "C0" 3.51323
+cap "S2" "B2" 3.51323
+cap "S0" "m2_622_2096#" 13.3376
+cap "S3" "A1" 3.51323
+cap "VDD" "A0" 8.33676
+cap "A2" "m2_214_114#" 13.1973
+cap "B0" "m2_1820_1822#" 16.6404
+cap "C4" "m2_1182_2096#" 2395.46
+cap "CLK" "m1_1134_2026#" 9.72531
+cap "VDD" "m2_1810_1822#" 4.04255
+cap "B0" "m2_1206_114#" 4870.05
+cap "CLK" "C4" 3.51323
+cap "S1" "m1_1134_2026#" 9.72531
+cap "S3" "m2_902_2096#" 3168.02
+cap "m2_1702_114#" "m2_62_2096#" 9.64097
+cap "B1" "m2_342_2096#" 6.95632
+cap "B2" "m2_622_2096#" 6.95632
+cap "m1_574_2026#" "CLK" 9.72531
+cap "S1" "C4" 3.51323
+cap "m2_214_114#" "A3" 13.1973
+cap "A0" "B1" 13.521
+cap "m2_958_114#" "m2_622_2096#" 9.38743
+cap "m2_1454_114#" "m2_62_2096#" 9.64097
+cap "VDD" "S3" 2.53194
+cap "S1" "m1_574_2026#" 715.955
+cap "m2_214_114#" "A1" 6635.58
+cap "m2_462_114#" "m2_62_2096#" 9.64097
+cap "m2_1454_114#" "m2_1702_114#" 1426.84
+cap "m2_1810_1822#" "B1" 16.6404
+cap "m2_1820_1822#" "B2" 16.6404
+cap "m2_1182_2096#" "m1_1414_2026#" 20.3345
+cap "m1_854_2026#" "m2_342_2096#" 9.72531
+cap "m2_1206_114#" "B2" 13.1973
+cap "m2_214_114#" "m2_710_114#" 22.8382
+cap "m2_462_114#" "m2_1702_114#" 22.5847
+cap "m2_1820_1822#" "m2_958_114#" 22.8382
+cap "C4" "C0" 3.51323
+cap "CLK" "m1_1414_2026#" 10.44
+cap "A2" "m2_62_2096#" 6.95632
+cap "B0" "m2_342_2096#" 6.95632
+cap "B0" "A0" 13.521
+cap "m2_902_2096#" "m2_214_114#" 9.8945
+cap "m2_462_114#" "m2_1454_114#" 22.5847
+cap "m2_1206_114#" "m2_958_114#" 1346.92
+cap "A2" "m2_1702_114#" 16.6404
+cap "S0" "m2_342_2096#" 13.3376
+cap "S2" "B3" 3.51323
+cap "S3" "B1" 3.51323
+cap "A2" "m2_1454_114#" 16.6404
+cap "B0" "m2_1810_1822#" 16.6404
+cap "S0" "A0" 3.44308
+cap "m2_62_2096#" "A3" 6.95632
+cap "VDD" "m2_214_114#" 4.04255
+cap "A2" "m2_462_114#" 6144.75
+cap "m2_1702_114#" "A3" 16.6404
+cap "A1" "m2_62_2096#" 6.95632
+cap "B2" "m2_342_2096#" 6.95632
+cap "B3" "m2_622_2096#" 6.95632
+cap "S2" "CLK" 23.3164
+cap "S3" "B0" 3.51323
+cap "A0" "B2" 13.521
+cap "m2_710_114#" "m2_62_2096#" 9.64097
+cap "m2_958_114#" "m2_342_2096#" 9.38743
+cap "m2_1454_114#" "A3" 16.6404
+cap "m2_1702_114#" "A1" 16.6404
+cap "S1" "S2" 23.3866
+cap "S0" "S3" 22.8094
+cap "m2_462_114#" "A3" 13.1973
+cap "m2_214_114#" "B1" 13.1973
+cap "m2_710_114#" "m2_1702_114#" 22.5847
+cap "m2_958_114#" "A0" 16.964
+cap "m2_1454_114#" "A1" 16.6404
+cap "m2_1810_1822#" "B2" 16.6404
+cap "m2_1820_1822#" "B3" 16.6404
+cap "m2_1182_2096#" "m2_622_2096#" 12.7604
+cap "m2_902_2096#" "m2_62_2096#" 23.3022
+cap "A2" "A3" 13.1973
+cap "m2_1206_114#" "B3" 13.1973
+cap "m2_462_114#" "A1" 6342.52
+cap "m2_1454_114#" "m2_710_114#" 22.5847
+cap "m2_1810_1822#" "m2_958_114#" 22.5847
+cap "m2_902_2096#" "m2_1702_114#" 9.64097
+cap "CLK" "m2_622_2096#" 16.964
+cap "C4" "m1_1414_2026#" 493.355
+cap "VDD" "m2_62_2096#" 4.21032
+cap "A2" "A1" 13.1973
+cap "m2_462_114#" "m2_710_114#" 1267
+cap "m2_902_2096#" "m2_1454_114#" 9.64097
+cap "m2_1182_2096#" "m2_1820_1822#" 1260.61
+cap "S2" "C0" 3.51323
+cap "S1" "m2_622_2096#" 13.6613
+cap "S3" "B2" 3.51323
+cap "VDD" "m2_1702_114#" 4.04255
+cap "B0" "m2_214_114#" 13.1973
+cap "CLK" "m2_1820_1822#" 548.411
+cap "m2_462_114#" "m2_902_2096#" 9.64097
+cap "A2" "m2_710_114#" 5851.7
+cap "m2_1206_114#" "m2_1182_2096#" 9.8945
+cap "VDD" "m2_1454_114#" 4.04255
+cap "CLK" "m2_1206_114#" 42.9509
+cap "S2" "m1_1134_2026#" 9.72531
+cap "A2" "m2_902_2096#" 7.02647
+cap "A1" "A3" 13.1973
+cap "B1" "m2_62_2096#" 6.95632
+cap "B3" "m2_342_2096#" 6.95632
+cap "C0" "m2_622_2096#" 6.95632
+cap "VDD" "m2_462_114#" 4.04255
+cap "S2" "C4" 3.51323
+cap "m2_710_114#" "A3" 5653.93
+cap "A0" "B3" 13.521
+cap "m2_1702_114#" "B1" 16.6404
+cap "VDD" "A2" 8.25287
+cap "xdffa0/VSS" "xdffa0/xcore/D" 0.0062335
+cap "xdffa0/VSS" "xdffa0/xcore/a_17_14#" 0.0312795
+cap "xdffa0/VSS" "xdffa0/xcore/a_53_14#" 0.00312795
+cap "xdffa0/xcore/CLK" "VSS" 0.0062335
+cap "xdffa0/xcore/QB" "VSS" 0.0312795
+cap "xdffa0/xcore/a_53_14#" "VSS" 0.0281516
+cap "xdffa0/xcore/CLK" "VSS" 0.0062335
+cap "xdffa0/xcore/a_113_14#" "VSS" 0.0437914
+cap "xdffa0/xcore/a_53_14#" "VSS" 0.0062335
+cap "xdffa0/xcore/a_17_14#" "VSS" 0.0062335
+cap "xdffa0/xcore/a_65_14#" "VSS" 0.0437914
+cap "xdffa0/VSS" "VSS" 32.9076
+cap "xdffa0/xout/VSS" "xdffa0/xout/Y" 0.0312795
+cap "xdffa0/xout/VSS" "xdffa0/xout/A" 0.0062335
+cap "xdffa1/xcore/a_65_14#" "VSS" 0.0437914
+cap "xdffa1/xcore/QB" "VSS" 0.0156398
+cap "xdffa1/VDD" "VDD" 32.026
+cap "xdffa1/VSS" "VSS" 32.7725
+cap "xdffa1/xcore/D" "VDD" 2.6022
+cap "xdffa1/xcore/D" "VSS" 0.0062335
+cap "xdffa1/CLK" "VDD" 2.60594
+cap "xdffa1/CLK" "VSS" 0.0062335
+cap "xdffa1/xcore/a_17_14#" "VSS" 0.037513
+cap "xdffa1/xcore/a_53_14#" "VSS" 0.0312795
+cap "xdffa1/xcore/QB" "VSS" 0.0156398
+cap "xdffa1/xout/Y" "VDD" 2.53194
+cap "xdffa1/xout/Y" "VSS" 0.0312795
+cap "xdffa1/xcore/CLK" "VSS" 0.0062335
+cap "xdffa1/VDD" "VDD" 29.8863
+cap "xdffa1/xcore/a_113_14#" "VSS" 0.0437914
+cap "xdffa1/VSS" "VSS" 31.8116
+cap "xdffa1/xcore/a_53_14#" "VDD" 0.00374009
+cap "xdffa1/xcore/a_53_14#" "VSS" 0.0062335
+cap "xdffa1/xout/A" "VDD" 2.53194
+cap "xdffa1/xcore/QB" "VDD" 2.6022
+cap "xdffa1/VDD" "xdffa1/xout/Y" -3.55271e-15
+cap "xdffa1/xout/A" "VSS" 0.0062335
+cap "xdffa1/VSS" "xdffa2/xcore/a_17_14#" 0.0312795
+cap "xdffa1/VSS" "xdffa2/xcore/a_53_14#" 0.0156398
+cap "xdffa1/VDD" "xdffa2/xcore/D" 2.6022
+cap "xdffa1/VSS" "xdffa2/xcore/D" 0.0062335
+cap "xdffa1/VDD" "xdffa2/CLK" 2.6022
+cap "xdffa2/xcore/QB" "VSS" 0.0312795
+cap "xdffa2/xcore/a_17_14#" "VSS" 0.0062335
+cap "xdffa2/xcore/a_65_14#" "VSS" 0.0437914
+cap "xdffa2/xcore/a_113_14#" "VSS" 0.0437914
+cap "xdffa2/VDD" "VDD" 33.8011
+cap "xdffa2/VSS" "VSS" 32.9301
+cap "xdffa2/xcore/CLK" "VDD" 0.00374009
+cap "xdffa2/xcore/CLK" "VSS" 0.012467
+cap "xdffa2/xcore/a_53_14#" "VDD" 0.00374009
+cap "xdffa2/xcore/a_53_14#" "VSS" 0.0218733
+cap "xdffa2/xcore/QB" "VDD" 2.6022
+cap "xdffa2/xout/VSS" "xdffa2/xout/A" 0.0062335
+cap "xdffa2/xout/VDD" "xdffa2/xout/Y" 2.53194
+cap "xdffa2/xout/VSS" "xdffa2/xout/Y" 0.0312795
+cap "xdffa2/xout/VDD" "xdffa2/xout/A" 2.41952
+cap "xdffa3/VDD" "VDD" 32.0233
+cap "xdffa3/xcore/a_17_14#" "VSS" 0.037513
+cap "xdffa3/VSS" "VSS" 32.6282
+cap "xdffa3/xcore/D" "VDD" 2.6022
+cap "xdffa3/xcore/a_65_14#" "VSS" 0.0437914
+cap "xdffa3/xcore/a_53_14#" "VSS" 0.0312795
+cap "xdffa3/xcore/QB" "VSS" 0.0281516
+cap "xdffa3/xcore/D" "VSS" 0.0062335
+cap "xdffa3/CLK" "VDD" 2.60594
+cap "xdffa3/CLK" "VSS" 0.0062335
+cap "xdffa3/xcore/QB" "xdffa3/xout/VDD" 2.6022
+cap "xdffa3/xout/Y" "xdffa3/xout/VDD" 2.53194
+cap "xdffa3/xcore/a_53_14#" "VSS" 0.0062335
+cap "xdffa3/xout/A" "VSS" 0.0062335
+cap "xdffa3/xcore/QB" "VSS" 0.00312795
+cap "VSS" "xdffa3/xout/VSS" 31.6648
+cap "xdffa3/xout/Y" "VSS" 0.0312795
+cap "xdffa3/xcore/CLK" "VSS" 0.0062335
+cap "xdffa3/xcore/a_113_14#" "VSS" 0.0437914
+cap "xdffa3/xcore/a_53_14#" "xdffa3/xout/VDD" 0.00374009
+cap "xdffa3/xout/A" "xdffa3/xout/VDD" 2.53194
+cap "xdffa3/VSS" "xdffb0/xcore/D" 0.0062335
+cap "xdffa3/VDD" "xdffb0/xcore/D" 2.6022
+cap "xdffa3/VSS" "xdffb0/xcore/a_17_14#" 0.0312795
+cap "xdffa3/VSS" "xdffb0/xcore/a_53_14#" 0.0281516
+cap "xdffa3/VDD" "xdffb0/CLK" 2.6022
+cap "VSS" "xdffb0/xcore/a_113_14#" 0.0437914
+cap "xdffb0/VDD" "VDD" 32.3777
+cap "xdffb0/VSS" "VSS" 32.9263
+cap "xdffb0/xcore/CLK" "VDD" 0.00374009
+cap "xdffb0/xcore/CLK" "VSS" 0.012467
+cap "xdffb0/xcore/a_53_14#" "VDD" 0.00374009
+cap "VDD" "xdffb0/xcore/QB" 2.6022
+cap "xdffb0/xcore/a_53_14#" "VSS" 0.00936146
+cap "xdffb0/xout/A" "VDD" 2.01431
+cap "VSS" "xdffb0/xcore/QB" 0.0312795
+cap "xdffb0/xout/A" "VSS" 0.0062335
+cap "VSS" "xdffb0/xout/Y" 0.00312795
+cap "VSS" "xdffb0/xcore/a_17_14#" 0.0062335
+cap "VSS" "xdffb0/xcore/a_65_14#" 0.0437914
+cap "xdffb0/xout/VDD" "xdffb0/xout/Y" -3.55271e-15
+cap "xdffb0/xout/VSS" "xdffb0/xout/Y" 0.0281516
+cap "xdffb0/xout/VSS" "xdffb0/xout/VSS" 0.671094
+cap "xdffb0/xout/VDD" "xdffb0/xout/VDD" 0.166326
+cap "xdffb0/xout/VSS" "xdffb0/xout/Y" -3.55271e-15
+cap "xdffb0/xout/VDD" "xdffb0/xout/A" 0.517632
+cap "xdffb0/xout/VDD" "xdffb0/xout/Y" 2.53194
+cap "xdffb1/CLK" "VSS" 0.012467
+cap "xdffb1/xcore/a_17_14#" "VSS" 0.037513
+cap "xdffb1/xcore/a_53_14#" "VSS" 0.0312795
+cap "xdffb1/xcore/a_113_14#" "VSS" 0.00312795
+cap "xdffb1/VDD" "VDD" 32.0233
+cap "xdffb1/xcore/QB" "VSS" 0.0312795
+cap "xdffb1/VSS" "VSS" 32.6088
+cap "xdffb1/xcore/D" "VDD" 2.48979
+cap "xdffb1/xcore/a_65_14#" "VSS" 0.0437914
+cap "xdffb1/xcore/D" "VSS" 0.0062335
+cap "xdffb1/CLK" "VDD" 2.60594
+cap "xdffb1/xcore/a_53_14#" "VSS" 0.0062335
+cap "xdffb1/xout/Y" "VSS" 0.0312795
+cap "xdffb1/xcore/QB" "xdffb1/xout/VDD" 2.6022
+cap "xdffb1/xcore/a_113_14#" "VSS" 0.0406634
+cap "xdffb1/xcore/a_53_14#" "xdffb1/xout/VDD" 0.00374009
+cap "xdffb1/xout/Y" "xdffb1/xout/VDD" 2.53194
+cap "VSS" "xdffb1/xout/VSS" 31.5249
+cap "xdffb1/xout/A" "VSS" 0.0062335
+cap "xdffb1/xout/A" "xdffb1/xout/VDD" 2.53194
+cap "xdffb1/VSS" "xdffb2/xcore/D" 0.0062335
+cap "xdffb1/VSS" "xdffb2/xcore/a_17_14#" 0.037513
+cap "xdffb1/VDD" "xdffb2/CLK" 2.6022
+cap "xdffb1/VSS" "xdffb2/xcore/a_53_14#" 0.0312795
+cap "xdffb1/VSS" "xdffb2/xcore/a_65_14#" 0.00312795
+cap "xdffb2/xcore/D" "xdffb1/VDD" 2.6022
+cap "VSS" "xdffb2/xcore/a_65_14#" 0.0406634
+cap "VDD" "xdffb2/VDD" 32.0218
+cap "VSS" "xdffb2/xcore/a_113_14#" 0.0437914
+cap "VDD" "xdffb2/xcore/a_53_14#" 0.00374009
+cap "VSS" "xdffb2/VSS" 32.9332
+cap "VDD" "xdffb2/xcore/CLK" 0.00374009
+cap "VSS" "xdffb2/xcore/a_53_14#" 0.0062335
+cap "VDD" "xdffb2/xout/A" 2.53194
+cap "VSS" "xdffb2/xcore/CLK" 0.012467
+cap "VSS" "xdffb2/xout/A" 0.0062335
+cap "VDD" "xdffb2/xcore/QB" 2.6022
+cap "VSS" "xdffb2/xcore/QB" 0.0312795
+cap "VSS" "xdffb2/xout/Y" 0.0156398
+cap "xdffb2/xout/VDD" "xdffb3/xcore/D" 2.01431
+cap "xdffb2/xout/VDD" "xdffb2/xout/VDD" 0.124745
+cap "xdffb3/xcore/D" "xdffb2/xout/VSS" 0.0062335
+cap "xdffb2/xout/VSS" "xdffb2/xout/VSS" 0.524272
+cap "xdffb2/xout/VDD" "xdffb2/xout/Y" -3.55271e-15
+cap "xdffb2/xout/VSS" "xdffb2/xout/Y" -3.55271e-15
+cap "xdffb2/xout/VDD" "xdffb2/xout/Y" 2.48979
+cap "xdffb2/xout/Y" "xdffb2/xout/VSS" 0.0156398
+cap "xdffb2/xout/VSS" "xdffb3/xcore/a_17_14#" 0.00312795
+cap "VSS" "xdffb3/CLK" 0.012467
+cap "VDD" "xdffb3/CLK" 2.60594
+cap "VSS" "xdffb3/xcore/a_17_14#" 0.0343851
+cap "VSS" "xdffb3/xcore/a_53_14#" 0.0312795
+cap "VDD" "xdffb3/VDD" 33.4467
+cap "VSS" "xdffb3/VSS" 32.6126
+cap "VSS" "xdffb3/xcore/a_113_14#" 0.0156398
+cap "xdffb3/xcore/a_65_14#" "VSS" 0.0437914
+cap "xdffb3/xcore/QB" "VSS" 0.0312795
+cap "VDD" "xdffb3/xcore/D" 0.587893
+cap "VSS" "xdffb3/xout/VSS" 31.3781
+cap "xdffb3/xout/VDD" "xdffb3/xout/A" 2.53194
+cap "VSS" "xdffb3/xcore/a_53_14#" 0.0062335
+cap "xdffb3/xout/Y" "VSS" 0.0312795
+cap "VSS" "xdffb3/xcore/a_113_14#" 0.0281516
+cap "xdffb3/xout/VDD" "xdffb3/xcore/a_53_14#" 0.00374009
+cap "xdffb3/xout/VDD" "xdffb3/xout/Y" 2.53194
+cap "VSS" "xdffb3/xout/A" 0.0062335
+cap "xdffb3/xout/VDD" "xdffb3/xcore/QB" 2.6022
+cap "xdffc0/CLK" "xdffb3/VDD" 2.6022
+cap "xdffc0/xcore/D" "xdffb3/VDD" 2.6022
+cap "xdffc0/m1_158_34#" "VDD" 2.53194
+cap "xdffc0/VDD" "VDD" 30.5984
+cap "xdffc0/xcore/CLK" "VDD" 0.00374009
+cap "xdffc0/xcore/a_53_14#" "VDD" 0.00374009
+cap "xdffc0/Q" "VDD" 1.94405
+cap "xdffc0/m1_158_34#" "VDD" 2.6022
+cap "xdffc0/VDD" "xdffc0/Q" 0.587893
+cap "xdffc0/VDD" "xdffc0/xout/VDD" 0.124745
+cap "xdffa0/Q" "xdffa0/m1_158_34#" 31.8
+cap "xdffa1/m1_158_34#" "xdffa1/Q" 31.8
+cap "xdffa2/m1_158_34#" "xdffa2/Q" 31.8
+cap "xdffa3/Q" "xdffa3/m1_158_34#" 31.8
+cap "xdffb0/Q" "xdffb0/m1_158_34#" 31.8
+cap "xdffb1/Q" "xdffb1/m1_158_34#" 31.8
+cap "xdffb2/m1_158_34#" "xdffb2/Q" 15.9
+cap "xdffb3/m1_158_34#" "xdffb3/Q" 31.8
+cap "xdffc0/m1_158_34#" "xdffc0/Q" 31.8
+cap "xcore/B0" "xcore/B1" -19.98
+cap "xcore/A2" "xcore/A1" -19.98
+cap "xcore/B1" "xcore/B2" -19.98
+cap "xcore/A2" "xcore/A3" -19.98
+cap "xcore/A1" "xcore/A0" -19.98
+cap "xcore/A3" "xcore/B0" -19.98
+cap "xcore/B3" "xcore/C0" -19.98
+cap "xcore/B2" "xcore/B3" -19.98
+cap "xcore/S0" "xcore/S1" -19.98
+cap "xcore/S2" "xcore/S1" -19.98
+cap "xcore/S3" "xcore/S2" -19.98
+cap "VSS" "xdffs0/VSS" 17.6861
+cap "xload0/VSS" "VSS" 17.5013
+cap "xload0/VSS" "xload0/VSS" 5.07288
+cap "VSS" "xdffs1/VSS" 17.6861
+cap "xdffs1/xout/VSS" "xdffs1/VSS" 0.0277211
+cap "VSS" "xdffs2/VSS" 17.6769
+cap "VSS" "xdffs2/VSS" 17.6214
+cap "xdffs3/VSS" "VSS" 17.6861
+cap "xdffs3/xout/VSS" "VSS" 17.529
+cap "xdffc4/xcore/VSS" "xdffs3/VSS" 4.44089e-16
+cap "xdffs0/xcore/a_17_14#" "xdffs0/VSS" 0.0312795
+cap "xdffs0/VSS" "xdffs0/D" 0.0062335
+cap "xdffs0/xcore/a_53_14#" "xdffs0/VSS" 0.00312795
+cap "xdffs0/xcore/QB" "VSS" 0.0312795
+cap "xdffs0/xcore/a_17_14#" "VSS" 0.0062335
+cap "xdffs0/xcore/a_65_14#" "VSS" 0.0437914
+cap "xdffs0/xcore/a_113_14#" "VSS" 0.0437914
+cap "xdffs0/xcore/a_53_14#" "VSS" 0.0343851
+cap "xdffs0/xcore/CLK" "VSS" 0.012467
+cap "xdffs0/VSS" "VSS" 15.2215
+cap "VSS" "xdffs0/xout/A" 0.0062335
+cap "xload0/VDD" "xload0/A" 12.726
+cap "xload0/VDD" "xload0/Y" 9.13564
+cap "xload0/VSS" "xload0/A" -0.0765384
+cap "xload0/VSS" "VSS" 13.6483
+cap "xload0/VSS" "xload0/Y" -0.209421
+cap "VSS" "xload0/A" 0.0062335
+cap "xload0/Y" "xload0/A" -63.9016
+cap "VSS" "xload0/Y" 0.0312795
+cap "VSS" "xdffs0/xout/Y" 0.0312795
+cap "xload0/VDD" "xload0/VDD" 7.67822
+cap "xload0/VDD" "VDD" 0.0831631
+cap "xdffs1/D" "VDD" 2.6022
+cap "xload0/VSS" "xdffs1/D" 0.0062335
+cap "xdffs1/CLK" "VDD" 2.6022
+cap "xload0/VSS" "xload0/VSS" 2.82235
+cap "xload0/VSS" "xdffs1/xcore/a_17_14#" 0.037513
+cap "xload0/VSS" "xdffs1/xcore/a_53_14#" 0.0312795
+cap "xload0/VSS" "xdffs1/xcore/a_65_14#" 0.0281516
+cap "xload0/VDD" "VDD" 31.728
+cap "xdffs1/xcore/a_53_14#" "VDD" 0.00374009
+cap "VDD" "xdffs1/xcore/QB" 2.6022
+cap "xdffs1/xout/Y" "VSS" 0.0312795
+cap "xdffs1/xcore/a_113_14#" "VSS" 0.0437914
+cap "xdffs1/xout/Y" "VDD" 2.53194
+cap "xdffs1/xout/A" "VSS" 0.0062335
+cap "xdffs1/xcore/CLK" "VSS" 0.012467
+cap "VSS" "xdffs1/VSS" 15.2506
+cap "xdffs1/xout/A" "VDD" 2.53194
+cap "VDD" "xdffs1/VDD" 30.2398
+cap "xdffs1/xcore/a_53_14#" "VSS" 0.0062335
+cap "xdffs1/xcore/CLK" "VDD" 0.00374009
+cap "VSS" "xdffs1/xcore/QB" 0.0312795
+cap "xdffs1/xcore/a_65_14#" "VSS" 0.0156398
+cap "xdffs1/VSS" "xload1/A" -0.0703049
+cap "xdffs1/VDD" "xload1/Y" 9.13564
+cap "xdffs1/VSS" "xload1/Y" -0.178142
+cap "xload1/A" "xload1/Y" -63.9016
+cap "xdffs1/xout/VDD" "xdffs1/VDD" 0.0831631
+cap "xdffs1/xout/VSS" "xdffs1/VSS" 0.199442
+cap "xdffs1/VDD" "xload1/A" 12.726
+cap "xdffs2/CLK" "VDD" 2.60594
+cap "xdffs2/CLK" "VSS" 0.0062335
+cap "VSS" "xdffs2/xcore/a_53_14#" 0.0312795
+cap "VSS" "xdffs2/xcore/a_65_14#" 0.0437914
+cap "VSS" "xdffs2/xcore/a_17_14#" 0.037513
+cap "xdffs2/VDD" "VDD" 31.9983
+cap "xdffs2/VSS" "VSS" 15.0376
+cap "xdffs2/D" "VDD" 2.6022
+cap "xdffs2/D" "VSS" 0.0062335
+cap "xdffs2/VDD" "VDD" 30.0527
+cap "xdffs2/xcore/a_53_14#" "VSS" 0.0062335
+cap "xdffs2/xout/A" "VDD" 2.53194
+cap "xdffs2/xcore/QB" "VDD" 2.6022
+cap "xdffs2/xout/A" "VSS" 0.0062335
+cap "xdffs2/VSS" "VSS" 14.6387
+cap "xdffs2/xcore/QB" "VSS" 0.0312795
+cap "xdffs2/xout/Y" "VDD" 2.53194
+cap "xdffs2/xout/Y" "VSS" 0.0312795
+cap "xdffs2/xcore/CLK" "VSS" 0.0062335
+cap "xdffs2/xcore/a_113_14#" "VSS" 0.0437914
+cap "xdffs2/xcore/a_53_14#" "VDD" 0.00374009
+cap "xload2/VSS" "xload2/A" -0.0703049
+cap "xload2/Y" "xload2/A" -63.9016
+cap "xload2/Y" "xload2/VSS" -0.178142
+cap "xload2/VDD" "xload2/A" 12.726
+cap "xload2/Y" "xload2/VDD" 9.13564
+cap "xdffs3/xcore/a_113_14#" "VSS" 0.00312795
+cap "VDD" "xdffs3/VDD" 32.0233
+cap "xdffs3/CLK" "VSS" 0.012467
+cap "xdffs3/xcore/a_17_14#" "VSS" 0.037513
+cap "VSS" "xdffs3/VSS" 14.9226
+cap "VSS" "xdffs3/xcore/a_65_14#" 0.0437914
+cap "VSS" "xdffs3/xcore/QB" 0.0312795
+cap "xdffs3/xcore/a_53_14#" "VSS" 0.0312795
+cap "xdffs3/D" "VDD" 2.48979
+cap "xdffs3/D" "VSS" 0.0062335
+cap "xdffs3/CLK" "VDD" 2.60594
+cap "xdffs3/xout/A" "VSS" 0.0062335
+cap "xdffs3/xout/VSS" "VSS" 13.9959
+cap "xdffs3/xcore/a_53_14#" "VSS" 0.0062335
+cap "xdffs3/xcore/a_113_14#" "VSS" 0.0406634
+cap "xdffs3/xout/Y" "VSS" 0.0312795
+cap "xdffs3/xout/A" "xdffs3/xout/VDD" 2.53194
+cap "xdffs3/xcore/a_53_14#" "xdffs3/xout/VDD" 0.00374009
+cap "xdffs3/xout/Y" "xdffs3/xout/VDD" 2.53194
+cap "xdffs3/xout/VDD" "xdffs3/xcore/QB" 2.6022
+cap "xdffs3/VDD" "xdffc4/CLK" 2.01431
+cap "xdffs3/VDD" "xload3/A" 12.726
+cap "xload3/A" "xload3/Y" -63.9016
+cap "xdffs3/VDD" "xload3/Y" 9.13564
+cap "xdffs3/VSS" "xload3/A" -0.0703049
+cap "xdffs3/VDD" "xdffc4/D" 2.6022
+cap "xdffs3/VSS" "xload3/Y" -0.178142
+cap "VDD" "xdffc4/CLK" 0.587893
+cap "VDD" "xdffc4/xcore/a_53_14#" 0.00374009
+cap "VDD" "xdffc4/VDD" 35.2218
+cap "xdffc4/xcore/CLK" "VDD" 0.00374009
+cap "xdffc4/xout/A" "xdffc4/xout/VDD" 2.53194
+cap "xdffc4/xout/VDD" "xdffc4/xout/Y" 2.53194
+cap "xdffc4/xcore/QB" "xdffc4/xout/VDD" 2.48979
+cap "xload4/A" "xload4/Y" -63.9016
+cap "xload4/VDD" "VDD" 4.96133
+cap "xload4/VDD" "xload4/Y" 9.05521
+cap "xload4/VSS" "xload4/Y" -0.209421
+cap "xload4/VDD" "xload4/A" 12.5576
+cap "xload4/VSS" "xload4/A" -0.0765384
+cap "xdffs0/m1_158_34#" "xdffs0/Q" 31.8
+cap "xdffs1/m1_158_34#" "xdffs1/Q" 31.8
+cap "xdffs2/Q" "xdffs2/m1_158_34#" 31.8
+cap "xdffs3/Q" "xdffs3/m1_158_34#" 31.8
+cap "xdffc4/Q" "xdffc4/m1_158_34#" 31.8
+merge "xload1/Y" "m1_574_2026#" -75.609 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 -170 -73 0 0 0 0 0 0
+merge "xload4/VDD" "xdffc4/xout/VDD" -12891.4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -350 -489 0 0 0 0 0 0 -36 -24 -9210 -3076
+merge "xdffc4/xout/VDD" "xdffc4/VDD"
+merge "xdffc4/VDD" "xload3/VDD"
+merge "xload3/VDD" "xdffs3/xout/VDD"
+merge "xdffs3/xout/VDD" "xdffs3/VDD"
+merge "xdffs3/VDD" "xdffs2/VDD"
+merge "xdffs2/VDD" "xload2/VDD"
+merge "xload2/VDD" "xload1/VDD"
+merge "xload1/VDD" "xdffs1/xcore/VDD"
+merge "xdffs1/xcore/VDD" "xdffs1/VDD"
+merge "xdffs1/VDD" "xdffs0/xout/VDD"
+merge "xdffs0/xout/VDD" "xload0/VDD"
+merge "xload0/VDD" "xcore/VDD"
+merge "xcore/VDD" "xdffc0/xcore/VDD"
+merge "xdffc0/xcore/VDD" "xdffc0/VDD"
+merge "xdffc0/VDD" "xdffb3/xout/VDD"
+merge "xdffb3/xout/VDD" "xdffb3/VDD"
+merge "xdffb3/VDD" "xdffb2/xout/VDD"
+merge "xdffb2/xout/VDD" "xdffb2/xcore/VDD"
+merge "xdffb2/xcore/VDD" "xdffb1/xout/VDD"
+merge "xdffb1/xout/VDD" "xdffb1/VDD"
+merge "xdffb1/VDD" "xdffb0/xout/VDD"
+merge "xdffb0/xout/VDD" "xdffb0/VDD"
+merge "xdffb0/VDD" "xdffa3/xout/VDD"
+merge "xdffa3/xout/VDD" "xdffa3/VDD"
+merge "xdffa3/VDD" "xdffa2/xout/VDD"
+merge "xdffa2/xout/VDD" "xdffa2/VDD"
+merge "xdffa2/VDD" "xdffa1/VDD"
+merge "xdffa1/VDD" "xdffa0/xout/VDD"
+merge "xdffa0/xout/VDD" "VDD"
+merge "xcore/B2" "xdffb2/Q" -248.415 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -45 -50 -45 0 0 0 0 0 0
+merge "xdffb2/Q" "m2_1702_114#"
+merge "xload4/VSS" "xdffc4/xout/VSS" -15692.6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -350 -484 0 0 0 0 0 0 -36 -24 -11436 -3824
+merge "xdffc4/xout/VSS" "xdffc4/VSS"
+merge "xdffc4/VSS" "xload3/VSS"
+merge "xload3/VSS" "xdffs3/VSS"
+merge "xdffs3/VSS" "xdffs2/VSS"
+merge "xdffs2/VSS" "xload2/VSS"
+merge "xload2/VSS" "xload1/VSS"
+merge "xload1/VSS" "xdffs1/xcore/VSS"
+merge "xdffs1/xcore/VSS" "xdffs1/VSS"
+merge "xdffs1/VSS" "xdffs0/xout/VSS"
+merge "xdffs0/xout/VSS" "xload0/VSS"
+merge "xload0/VSS" "xdffs0/VSS"
+merge "xdffs0/VSS" "xcore/VSS"
+merge "xcore/VSS" "xdffc0/xcore/VSS"
+merge "xdffc0/xcore/VSS" "xdffc0/VSS"
+merge "xdffc0/VSS" "xdffb3/xout/VSS"
+merge "xdffb3/xout/VSS" "xdffb3/VSS"
+merge "xdffb3/VSS" "xdffb2/xout/VSS"
+merge "xdffb2/xout/VSS" "xdffb2/xcore/VSS"
+merge "xdffb2/xcore/VSS" "xdffb1/VSS"
+merge "xdffb1/VSS" "xdffb0/xout/VSS"
+merge "xdffb0/xout/VSS" "xdffb0/VSS"
+merge "xdffb0/VSS" "xdffa3/VSS"
+merge "xdffa3/VSS" "xdffa2/xout/VSS"
+merge "xdffa2/xout/VSS" "xdffa2/VSS"
+merge "xdffa2/VSS" "xdffa1/VSS"
+merge "xdffa1/VSS" "xdffa0/xout/VSS"
+merge "xdffa0/xout/VSS" "xdffa0/VSS"
+merge "xdffa0/VSS" "VSS"
+merge "xcore/B3" "xdffb3/Q" -223.461 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -50 -40 0 0 0 0 0 0
+merge "xdffb3/Q" "m2_1810_1822#"
+merge "xdffc4/CLK" "xdffs3/CLK" -1580.15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -350 -280 -350 -280 0 0 0 0 0 0
+merge "xdffs3/CLK" "xdffs2/CLK"
+merge "xdffs2/CLK" "xdffs1/CLK"
+merge "xdffs1/CLK" "xdffs0/CLK"
+merge "xdffs0/CLK" "xdffc0/CLK"
+merge "xdffc0/CLK" "xdffb3/CLK"
+merge "xdffb3/CLK" "xdffb2/CLK"
+merge "xdffb2/CLK" "xdffb1/CLK"
+merge "xdffb1/CLK" "xdffb0/CLK"
+merge "xdffb0/CLK" "xdffa3/CLK"
+merge "xdffa3/CLK" "xdffa2/CLK"
+merge "xdffa2/CLK" "xdffa1/CLK"
+merge "xdffa1/CLK" "xdffa0/CLK"
+merge "xdffa0/CLK" "CLK"
+merge "xdffs0/Q" "xload0/A" -190.777 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -195 -93 0 0 0 0 0 0
+merge "xload0/A" "S0"
+merge "xdffc4/D" "xcore/C4" -252.99 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -45 -50 -45 0 0 0 0 0 0
+merge "xcore/C4" "m2_1182_2096#"
+merge "xdffs1/D" "xcore/S1" -248.415 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -45 -50 -45 0 0 0 0 0 0
+merge "xcore/S1" "m2_342_2096#"
+merge "xdffc0/D" "xdffc0/xcore/D" -112.867 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xdffc0/xcore/D" "C0"
+merge "xdffs1/Q" "xload1/A" -190.777 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -195 -93 0 0 0 0 0 0
+merge "xload1/A" "S1"
+merge "xdffs2/Q" "xload2/A" -190.777 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -195 -93 0 0 0 0 0 0
+merge "xload2/A" "S2"
+merge "xdffb1/D" "xdffb1/xcore/D" -140.123 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -25 -25 -25 0 0 0 0 0 0
+merge "xdffb1/xcore/D" "B1"
+merge "xdffs3/Q" "xload3/A" -190.777 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -195 -93 0 0 0 0 0 0
+merge "xload3/A" "S3"
+merge "xdffa2/D" "xdffa2/xcore/D" -112.867 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xdffa2/xcore/D" "A2"
+merge "xcore/B0" "xdffb0/Q" -223.461 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -50 -40 0 0 0 0 0 0
+merge "xdffb0/Q" "m2_1206_114#"
+merge "xdffb3/D" "xdffb3/xcore/D" -112.868 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xdffb3/xcore/D" "B3"
+merge "xload0/Y" "m1_294_2026#" -75.609 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 -170 -73 0 0 0 0 0 0
+merge "xcore/C0" "xdffc0/Q" -225.748 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -50 -40 0 0 0 0 0 0
+merge "xdffc0/Q" "m2_1820_1822#"
+merge "xdffs0/D" "xcore/S0" -250.703 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -45 -50 -45 0 0 0 0 0 0
+merge "xcore/S0" "m2_62_2096#"
+merge "xcore/A3" "xdffa3/Q" -223.461 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -50 -40 0 0 0 0 0 0
+merge "xdffa3/Q" "m2_958_114#"
+merge "xcore/A1" "xdffa1/Q" -223.461 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -50 -40 0 0 0 0 0 0
+merge "xdffa1/Q" "m2_462_114#"
+merge "xdffc4/Q" "xload4/A" -163.836 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xload4/A" "C4"
+merge "xdffb0/D" "xdffb0/xcore/D" -112.867 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xdffb0/xcore/D" "B0"
+merge "xload4/Y" "m1_1414_2026#" -48.6674 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 0 0 0 0 0 0 0 0
+merge "xdffa1/xcore/D" "xdffa1/D" -112.868 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xdffa1/D" "A1"
+merge "xdffs2/D" "xcore/S2" -248.415 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -45 -50 -45 0 0 0 0 0 0
+merge "xcore/S2" "m2_622_2096#"
+merge "xload2/Y" "m1_854_2026#" -75.609 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 -170 -73 0 0 0 0 0 0
+merge "xdffa0/D" "xdffa0/xcore/D" -112.868 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xdffa0/xcore/D" "A0"
+merge "xdffs3/D" "xcore/S3" -277.958 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -50 -50 -50 0 0 0 0 0 0
+merge "xcore/S3" "m2_902_2096#"
+merge "xdffb2/D" "xdffb2/xcore/D" -112.867 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xdffb2/xcore/D" "B2"
+merge "xdffa3/D" "xdffa3/xcore/D" -112.868 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 -25 -20 0 0 0 0 0 0
+merge "xdffa3/xcore/D" "A3"
+merge "xcore/B1" "xdffb1/Q" -223.461 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -50 -40 0 0 0 0 0 0
+merge "xdffb1/Q" "m2_1454_114#"
+merge "xcore/A0" "xdffa0/Q" -225.748 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -50 -40 0 0 0 0 0 0
+merge "xdffa0/Q" "m2_214_114#"
+merge "xcore/A2" "xdffa2/Q" -223.461 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -50 -40 -50 -40 0 0 0 0 0 0
+merge "xdffa2/Q" "m2_710_114#"
+merge "xload3/Y" "m1_1134_2026#" -75.609 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25 -20 0 0 -170 -73 0 0 0 0 0 0

@@ -1,0 +1,31 @@
+* Part-II SIMD 8-bit CLA Delay (Mode 0 & Mode 1, Real Magic PL)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "simd_cla8_pl_subckt.cir"
+VDD_M0 VDD_M0 0 DC 1.8
+VDD_M1 VDD_M1 0 DC 1.8
+VSS VSS 0 DC 0
+VCC VCC 0 DC 1.8
+XSIMD0 VCC VCC VCC VCC VCC VCC VCC VCC VSS VSS VSS VSS VSS VSS VSS VSS C0 VSS
++      SM0_0 SM0_1 SM0_2 SM0_3 SM0_4 SM0_5 SM0_6 SM0_7 CM0_8 VDD_M0 VSS SIMD_CLA8
+XSIMD1 VCC VCC VCC VCC VCC VCC VCC VCC VSS VSS VSS VSS VSS VSS VSS VSS C0 VCC
++      SM1_0 SM1_1 SM1_2 SM1_3 SM1_4 SM1_5 SM1_6 SM1_7 CM1_8 VDD_M1 VSS SIMD_CLA8
+VC0 C0 0 PULSE(0 1.8 2n 50p 50p 2.95n 6n)
+.TRAN 5p 8n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part2-Q3-Q4a-SIMD8-Delay"
+  run
+  meas tran m0_hl TRIG v(C0) VAL=0.9 RISE=1 TARG v(SM0_7) VAL=0.9 FALL=1
+  meas tran m0_lh TRIG v(C0) VAL=0.9 FALL=1 TARG v(SM0_7) VAL=0.9 RISE=1
+  meas tran m0_c8 TRIG v(C0) VAL=0.9 RISE=1 TARG v(CM0_8) VAL=0.9 RISE=1
+  meas tran m1_s3_hl TRIG v(C0) VAL=0.9 RISE=1 TARG v(SM1_3) VAL=0.9 FALL=1
+  meas tran m1_s3_lh TRIG v(C0) VAL=0.9 FALL=1 TARG v(SM1_3) VAL=0.9 RISE=1
+  meas tran m1_s7_val FIND v(SM1_7) AT=3.5n
+  set curplottitle="Shanmuk-2025102056-Part2-Q3-Q4a-SIMD8-Delay"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part2-Q3-Q4a-SIMD8-Delay.svg v(C0)+6 v(SM0_7)+4 v(SM1_3)+2 v(SM1_7) xlabel time ylabel voltage xlimit 1.5n 6.5n
+.ENDC
+.END

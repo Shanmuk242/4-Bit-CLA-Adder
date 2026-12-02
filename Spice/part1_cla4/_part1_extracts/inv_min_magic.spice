@@ -1,0 +1,16 @@
+* NGSPICE file created from inv_min.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt inv_min VDD VSS A Y
+M1000 Y A VDD VDD pfet w=1.08u l=0.18u
++  ad=0.972p pd=3.96u as=0.972p ps=3.96u
+M1001 Y A VSS VSS nfet w=0.54u l=0.18u
++  ad=0.486p pd=2.88u as=0.486p ps=2.88u
+C0 VDD A 0.052285f
+C1 VDD Y 0.026978f
+C2 VSS A 0.061258f
+C3 VSS Y 0.025035f
+C4 A Y 0.077182f
+.ends
+

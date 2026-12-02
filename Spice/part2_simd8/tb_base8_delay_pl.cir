@@ -1,0 +1,25 @@
+* Part-II Baseline Direct 8-bit CLA Delay (Real Magic PL)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "baseline_cla8_pl_subckt.cir"
+VDD VDD 0 DC 1.8
+VSS VSS 0 DC 0
+VCC VCC 0 DC 1.8
+XBASE VCC VCC VCC VCC VCC VCC VCC VCC VSS VSS VSS VSS VSS VSS VSS VSS C0
++     S0 S1 S2 S3 S4 S5 S6 S7 C8 VDD VSS BASELINE_CLA8
+VC0 C0 0 PULSE(0 1.8 2n 50p 50p 2.95n 6n)
+.TRAN 5p 8n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part2-Baseline8-Delay"
+  run
+  meas tran tpd_hl TRIG v(C0) VAL=0.9 RISE=1 TARG v(S7) VAL=0.9 FALL=1
+  meas tran tpd_lh TRIG v(C0) VAL=0.9 FALL=1 TARG v(S7) VAL=0.9 RISE=1
+  meas tran tpd_c8 TRIG v(C0) VAL=0.9 RISE=1 TARG v(C8) VAL=0.9 RISE=1
+  set curplottitle="Shanmuk-2025102056-Part2-Q3-Base8-Delay"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part2-Q3-Base8-Delay.svg v(C0)+4 v(S7)+2 v(C8) xlabel time ylabel voltage xlimit 1.5n 6.5n
+.ENDC
+.END

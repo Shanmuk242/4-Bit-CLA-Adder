@@ -1,0 +1,43 @@
+* Part-I Q6/Q9 True Critical Path (PL): A=1110<->1111, B=0000, C0=1 (A0 toggling)
+* Exercises full 5-stage worst-case path: A0 -> PN0 (NOR2) -> P10 (NOR2) -> P210B (NAND2) -> C3 (OAI21) -> S3 (XOR2)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "cla4_core_pl_subckt.cir"
+VDD VDD 0 DC 1.8
+VSS VSS 0 DC 0
+VCC VCC 0 DC 1.8
+XCORE A0 VCC VCC VCC VSS VSS VSS VSS VCC S0 S1 S2 S3 C4 VDD VSS CLA4_CORE
+* 20lambda/10lambda inverter loads
+MP0 S0B S0 VDD VDD CMOSP W=1.80u L=0.18u
+MN0 S0B S0 VSS VSS CMOSN W=0.90u L=0.18u
+MP1 S1B S1 VDD VDD CMOSP W=1.80u L=0.18u
+MN1 S1B S1 VSS VSS CMOSN W=0.90u L=0.18u
+MP2 S2B S2 VDD VDD CMOSP W=1.80u L=0.18u
+MN2 S2B S2 VSS VSS CMOSN W=0.90u L=0.18u
+MP3 S3B S3 VDD VDD CMOSP W=1.80u L=0.18u
+MN3 S3B S3 VSS VSS CMOSN W=0.90u L=0.18u
+MP4 C4B C4 VDD VDD CMOSP W=1.80u L=0.18u
+MN4 C4B C4 VSS VSS CMOSN W=0.90u L=0.18u
+VA0 A0 0 PULSE(0 1.8 2n 50p 50p 3.95n 8n)
+.TRAN 5p 10n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part1-Q9-CriticalPath-PL"
+  run
+  meas tran s0_tphl TRIG v(A0) VAL=0.9 RISE=1 TARG v(S0) VAL=0.9 FALL=1
+  meas tran s1_tphl TRIG v(A0) VAL=0.9 RISE=1 TARG v(S1) VAL=0.9 FALL=1
+  meas tran s2_tphl TRIG v(A0) VAL=0.9 RISE=1 TARG v(S2) VAL=0.9 FALL=1
+  meas tran s3_tphl TRIG v(A0) VAL=0.9 RISE=1 TARG v(S3) VAL=0.9 FALL=1
+  meas tran c4_tplh TRIG v(A0) VAL=0.9 RISE=1 TARG v(C4) VAL=0.9 RISE=1
+  meas tran s0_tplh TRIG v(A0) VAL=0.9 FALL=1 TARG v(S0) VAL=0.9 RISE=1
+  meas tran s1_tplh TRIG v(A0) VAL=0.9 FALL=1 TARG v(S1) VAL=0.9 RISE=1
+  meas tran s2_tplh TRIG v(A0) VAL=0.9 FALL=1 TARG v(S2) VAL=0.9 RISE=1
+  meas tran s3_tplh TRIG v(A0) VAL=0.9 FALL=1 TARG v(S3) VAL=0.9 RISE=1
+  meas tran c4_tphl TRIG v(A0) VAL=0.9 FALL=1 TARG v(C4) VAL=0.9 FALL=1
+  set curplottitle="Shanmuk-2025102056-Part1-Q9-CriticalPath-PL"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Q9-CriticalPath-PL.svg v(A0)+10 v(S0)+8 v(S1)+6 v(S2)+4 v(S3)+2 v(C4) xlabel time ylabel voltage xlimit 1.5n 7.5n
+.ENDC
+.END

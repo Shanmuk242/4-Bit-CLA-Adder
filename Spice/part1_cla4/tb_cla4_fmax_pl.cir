@@ -1,0 +1,33 @@
+* Part-I Q10 & Q11: Post-Layout CLA4_TOP at true fmax = 1.0674 GHz (T = 936.85 ps)
+* True worst-case critical path vector: A=1110<->1111, B=0000, C0=1 (A0 toggling each cycle)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "cla4_top_pl_subckt.cir"
+VDD VDD 0 DC 1.8
+VSS VSS 0 DC 0
+VCC VCC 0 DC 1.8
+XDUT A0 VCC VCC VCC VSS VSS VSS VSS VCC CLK S0 S1 S2 S3 C4 VDD VSS CLA4_TOP
+* Clock T = 936.85 ps (fmax = 1.0674 GHz), 50% duty cycle
+VCLK CLK 0 PULSE(0 1.8 0.46842n 40p 40p 0.42843n 0.93685n)
+* Toggle A0 every clock cycle (shifted before rising edge to satisfy tsetup)
+VA0 A0 0 PULSE(0 1.8 1.20n 40p 40p 0.89685n 1.87370n)
+.TRAN 5p 12n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part1-Q10-Q11-Fmax-Power-PL"
+  run
+  * Measure average supply current over 8 full clock cycles (2.8106n to 10.3053n)
+  meas tran iavg AVG i(VDD) FROM=2.8106n TO=10.3053n
+  meas tran s3_max MAX v(S3) FROM=3.5n TO=11n
+  meas tran s3_min MIN v(S3) FROM=3.5n TO=11n
+  meas tran c4_max MAX v(C4) FROM=3.5n TO=11n
+  meas tran c4_min MIN v(C4) FROM=3.5n TO=11n
+  set curplottitle="Shanmuk-2025102056-Part1-Q10-Fmax-PL"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Q10-Fmax-PL.svg v(CLK)+6 v(A0)+4 v(S3)+2 v(C4) xlabel time ylabel voltage xlimit 2n 10n
+  set curplottitle="Shanmuk-2025102056-Part1-Q11-Power-PL"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part1-Q11-Power-PL.svg -i(VDD) xlabel time ylabel current xlimit 2n 10n
+.ENDC
+.END

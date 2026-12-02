@@ -1,0 +1,27 @@
+* Part-II SIMD Power (Mode 0 & Mode 1, 10 cycles at T=1000 ps)
+.INCLUDE "TSMC_180nm.txt"
+.INCLUDE "simd_cla8_pl_subckt.cir"
+VDD_M0 VDD_M0 0 DC 1.8
+VDD_M1 VDD_M1 0 DC 1.8
+VSS VSS 0 DC 0
+VCC VCC 0 DC 1.8
+XSIMD0 VCC VCC VCC VCC VCC VCC VCC VCC VSS VSS VSS VSS VSS VSS VSS VSS C0 VSS
++      SM0_0 SM0_1 SM0_2 SM0_3 SM0_4 SM0_5 SM0_6 SM0_7 CM0_8 VDD_M0 VSS SIMD_CLA8
+XSIMD1 VCC VCC VCC VCC VCC VCC VCC VCC VSS VSS VSS VSS VSS VSS VSS VSS C0 VCC
++      SM1_0 SM1_1 SM1_2 SM1_3 SM1_4 SM1_5 SM1_6 SM1_7 CM1_8 VDD_M1 VSS SIMD_CLA8
+VC0 C0 0 PULSE(0 1.8 0.5000n 25p 25p 0.9750n 2.0000n)
+.TRAN 5p 12.0000n
+.CONTROL
+  set hcopydevtype=svg
+  set hcopypscolor=1
+  set color0=white
+  set color1=black
+  set xbrushwidth=3
+  set curplottitle="Shanmuk-2025102056-Part2-Q4b-SIMD8-Power"
+  run
+  meas tran iavg_m0 AVG i(VDD_M0) FROM=1.0000n TO=11.0000n
+  meas tran iavg_m1 AVG i(VDD_M1) FROM=1.0000n TO=11.0000n
+  set curplottitle="Shanmuk-2025102056-Part2-Q4b-SIMD8-Power"
+  hardcopy ../../_internal/raw_sources/ngspice_svg/Shanmuk-2025102056-Part2-Q4b-SIMD8-Power.svg -i(VDD_M0) -i(VDD_M1) xlabel time ylabel current xlimit 1n 11n
+.ENDC
+.END
